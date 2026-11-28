@@ -1,0 +1,312 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\refname}{Referencias}
+\renewcommand{\tablename}{Cuadro}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{azul}{RGB}{31,78,121}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Mantenimiento predictivo inteligente para infraestructura industrial con asistencia basada en LLM}}
+\author{Propuesta de proyecto\\ Samsung Innovation Campus \\ ODS 9: Industria, innovación e infraestructura}
+\date{Noviembre de 2026}
+
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Large\textcolor{azul}{Samsung Innovation Campus}}\\[1cm]
+{\Huge\bfseries\textcolor{azul}{Mantenimiento predictivo inteligente para infraestructura industrial con asistencia basada en LLM}}\\[1cm]
+{\Large Propuesta de proyecto alineada al ODS 9: Industria, innovación e infraestructura}\\[2.5cm]
+{\large\bfseries Equipo}\\[0.3cm]
+{\large Alejandro (líder de proyecto)}\\[0.1cm]
+{\large [Integrante 2]}\\[0.1cm]
+{\large [Integrante 3]}\\[0.1cm]
+{\large [Integrante 4]}\\[2.5cm]
+{\large Noviembre de 2026}
+\vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+%-------------------------------------------------------------
+\section{Resumen ejecutivo}
+
+Las fallas no planeadas de equipos e infraestructura industrial generan paros de producción, costos de reparación elevados y riesgos de seguridad. El mantenimiento correctivo, es decir, reparar cuando algo ya falló, sigue siendo común en muchas plantas, sobre todo en empresas pequeñas y medianas.
+
+Este proyecto propone un sistema en dos capas:
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Modelo predictivo de Machine Learning} que estima la probabilidad de falla de una máquina a partir de sus datos de operación.
+    \item \textbf{Asistente basado en un modelo de lenguaje (LLM)} que traduce la predicción en un diagnóstico claro y en recomendaciones de revisión para el personal técnico, usando prompt engineering y, si el tiempo lo permite, recuperación de información sobre manuales técnicos.
+\end{enumerate}
+
+El proyecto se desarrolla en \textbf{cuatro sprints de una semana} (un mes en total), con un producto mínimo viable que incluye un modelo entrenado, un prototipo del asistente y una demostración funcional.
+
+%-------------------------------------------------------------
+\section{Problemática}
+
+El Objetivo de Desarrollo Sostenible 9 (ODS 9) busca construir infraestructuras resilientes, promover una industrialización inclusiva y sostenible, y fomentar la innovación. Varias de sus metas se relacionan directamente con este proyecto:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Meta 9.1:} desarrollar infraestructura fiable, sostenible y resiliente.
+    \item \textbf{Meta 9.2:} promover una industrialización sostenible que aumente la productividad.
+    \item \textbf{Meta 9.4:} modernizar la infraestructura y las industrias para hacerlas más eficientes y sostenibles.
+\end{itemize}
+
+En la práctica, la falta de anticipación en el mantenimiento provoca:
+\begin{itemize}[noitemsep]
+    \item Paros no planeados que reducen la productividad.
+    \item Reemplazos prematuros de piezas o, al contrario, fallas catastróficas por no reemplazarlas a tiempo.
+    \item Decisiones de mantenimiento basadas en la experiencia individual del técnico, difíciles de estandarizar y de transferir.
+\end{itemize}
+
+\textbf{Pregunta de investigación:} ¿Qué tan bien puede un modelo de Machine Learning anticipar fallas en equipos industriales a partir de variables de operación, y cómo puede un asistente basado en LLM convertir esas predicciones en recomendaciones comprensibles para el personal de planta?
+
+%-------------------------------------------------------------
+\section{Objetivos}
+
+\subsection*{Objetivo general}
+Desarrollar un prototipo que prediga fallas en equipos industriales y genere recomendaciones de mantenimiento comprensibles, contribuyendo a las metas 9.1, 9.2 y 9.4 del ODS 9.
+
+\subsection*{Objetivos específicos}
+\begin{enumerate}[label=\arabic*.]
+    \item Preparar y analizar un conjunto de datos industriales públicos, documentando su calidad y sus limitaciones.
+    \item Entrenar y comparar al menos tres modelos de clasificación, con una línea base simple.
+    \item Priorizar la métrica de recall en la clase de falla, y explicar las predicciones con SHAP.
+    \item Diseñar prompts con formato de salida estructurado para el asistente LLM, y evaluarlo con un conjunto de casos de prueba.
+    \item Integrar modelo y asistente en una demostración sencilla y presentar resultados con métricas claras.
+\end{enumerate}
+
+%-------------------------------------------------------------
+\section{Alcance}
+
+\subsection*{Incluye}
+\begin{itemize}[noitemsep]
+    \item Uso de datasets públicos (por ejemplo, AI4I 2020 Predictive Maintenance, disponible en UCI y Kaggle, o NASA C-MAPSS).
+    \item Modelo predictivo, asistente LLM con prompt engineering y demostración en Streamlit o Gradio.
+    \item Documentación técnica, código en repositorio y presentación final.
+\end{itemize}
+
+\subsection*{No incluye}
+\begin{itemize}[noitemsep]
+    \item Datos reales de una planta en operación ni integración con sistemas de producción.
+    \item Despliegue en ambiente industrial real o sensores físicos.
+    \item Decisiones automáticas de mantenimiento sin revisión humana.
+\end{itemize}
+
+%-------------------------------------------------------------
+\section{Solución propuesta}
+
+\subsection*{Arquitectura general}
+\begin{enumerate}[label=\arabic*.]
+    \item \textbf{Entrada:} variables de operación de un equipo (temperatura, velocidad de rotación, torque, desgaste de herramienta, entre otras).
+    \item \textbf{Modelo predictivo:} clasifica el estado del equipo (falla o no falla) y estima la probabilidad asociada.
+    \item \textbf{Explicabilidad:} SHAP identifica qué variables impulsaron la alerta.
+    \item \textbf{Asistente LLM:} recibe la predicción, las variables relevantes y, opcionalmente, fragmentos de manuales técnicos; devuelve un diagnóstico en lenguaje natural con una lista de revisiones sugeridas.
+    \item \textbf{Salida:} interfaz sencilla con la alerta, la explicación y las recomendaciones.
+\end{enumerate}
+
+\subsection*{Componente de Machine Learning}
+\begin{itemize}[noitemsep]
+    \item Línea base con regresión logística y modelos de árboles (Random Forest, XGBoost o LightGBM).
+    \item Manejo del desbalance de clases (pesos de clase o SMOTE, comparando ambos enfoques).
+    \item Validación estratificada y métricas centradas en recall de la clase de falla, junto con F1 y PR-AUC.
+\end{itemize}
+
+\subsection*{Componente de LLM y prompt engineering}
+\begin{itemize}[noitemsep]
+    \item Prompts con instrucciones claras, rol definido y salida en formato JSON validable.
+    \item Ejemplos few-shot con casos reales del conjunto de datos.
+    \item Restricciones explícitas: el asistente no inventa piezas ni valores que no estén en los datos o en los manuales.
+    \item RAG sencillo sobre manuales públicos de fabricantes, como mejora opcional.
+\end{itemize}
+
+%-------------------------------------------------------------
+\section{Metodología}
+
+El equipo trabaja con una versión simplificada de Scrum:
+\begin{itemize}[noitemsep]
+    \item \textbf{Planeación} al inicio de cada sprint, con objetivo, tareas y criterio de aceptación definidos.
+    \item \textbf{Daily} de 15 minutos, asincrónico por mensaje si el equipo no puede reunirse a diario.
+    \item \textbf{Revisión} al final de cada sprint, con demostración de avances.
+    \item \textbf{Retrospectiva} para ajustar el proceso antes del siguiente sprint.
+    \item \textbf{Repositorio compartido} (GitHub) y tablero de tareas (Trello, Notion o similar).
+\end{itemize}
+
+%-------------------------------------------------------------
+\section{Roles y responsabilidades}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4cm}X}
+\toprule
+\textbf{Rol} & \textbf{Responsabilidades principales} \\
+\midrule
+Líder de proyecto y ML (Alejandro) & Coordinación de sprints, modelo predictivo, validación y métricas. \\
+Ciencia de datos (\mbox{[Integrante 2]}) & Limpieza, análisis exploratorio, ingeniería de variables y análisis estadístico. \\
+Ingeniería de LLM (\mbox{[Integrante 3]}) & Diseño de prompts, RAG, casos de prueba y evaluación del asistente. \\
+Despliegue y documentación (\mbox{[Integrante 4]}) & Demostración en Streamlit, seguridad básica, documentación y presentación final. \\
+\bottomrule
+\end{tabularx}
+\caption{Distribución de roles con equipo completo.}
+\end{table}
+
+\textbf{Si el equipo se queda en dos personas}, los roles se combinan: el líder asume ML y LLM, y el segundo integrante asume datos, despliegue y documentación.
+
+%-------------------------------------------------------------
+\section{Plan de sprints}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{clXl}
+\toprule
+\textbf{Semana} & \textbf{Sprint} & \textbf{Enfoque principal} & \textbf{Entregable} \\
+\midrule
+1 & Sprint 1 & Comprensión del problema y datos & Documento de problema y EDA \\
+2 & Sprint 2 & Modelo predictivo & Modelo entrenado y reporte de métricas \\
+3 & Sprint 3 & Asistente LLM y prompt engineering & Prototipo del asistente y casos de prueba \\
+4 & Sprint 4 & Integración, evaluación y entrega & Demo, reporte final y presentación \\
+\bottomrule
+\end{tabularx}
+\caption{Cronograma general del proyecto.}
+\end{table}
+
+\subsection*{Sprint 1: Comprensión del problema y datos (semana 1)}
+\textbf{Objetivo:} tener un problema bien delimitado y un dataset analizado.
+\begin{itemize}[noitemsep]
+    \item Revisar las metas 9.1, 9.2 y 9.4 del ODS 9 y acordar la pregunta de investigación.
+    \item Seleccionar y descargar el dataset; documentar licencia, variables y clase objetivo.
+    \item Realizar el análisis exploratorio: valores faltantes, outliers, desbalance y correlaciones.
+    \item Definir métricas de éxito y una línea base simple.
+    \item Crear el repositorio, el tablero de tareas y la plantilla de reporte.
+\end{itemize}
+\textbf{Criterio de aceptación:} EDA reproducible en un notebook y línea base medida con métricas registradas.
+
+\subsection*{Sprint 2: Modelo predictivo (semana 2)}
+\textbf{Objetivo:} entrenar y evaluar modelos que detecten fallas con buen recall.
+\begin{itemize}[noitemsep]
+    \item Ingeniería de variables (por ejemplo, diferencias de temperatura, promedios móviles o indicadores de desgaste).
+    \item Entrenar regresión logística, Random Forest y XGBoost o LightGBM.
+    \item Comparar estrategias para el desbalance de clases.
+    \item Ajustar hiperparámetros con validación cruzada estratificada.
+    \item Explicar el modelo final con SHAP.
+\end{itemize}
+\textbf{Criterio de aceptación:} modelo final con recall de la clase de falla igual o mayor a 0.80 como meta inicial (ajustable tras la línea base) y reporte de métricas con matriz de confusión.
+
+\subsection*{Sprint 3: Asistente LLM y prompt engineering (semana 3)}
+\textbf{Objetivo:} construir un asistente que convierta predicciones en recomendaciones útiles.
+\begin{itemize}[noitemsep]
+    \item Diseñar la plantilla de prompt con rol, contexto, restricciones y formato JSON de salida.
+    \item Incluir ejemplos few-shot de casos reales y probar variantes del prompt.
+    \item Integrar la predicción del modelo como entrada del asistente.
+    \item Si hay tiempo, agregar RAG sobre manuales públicos.
+    \item Crear un conjunto de 20 a 30 casos de prueba con respuestas esperadas revisadas por el equipo.
+\end{itemize}
+\textbf{Criterio de aceptación:} al menos 95\% de las respuestas con JSON válido y revisión manual de alucinaciones en todos los casos de prueba.
+
+\subsection*{Sprint 4: Integración, evaluación y entrega (semana 4)}
+\textbf{Objetivo:} entregar un producto funcional, documentado y presentable.
+\begin{itemize}[noitemsep]
+    \item Construir la demostración en Streamlit o Gradio: entrada de datos, alerta, explicación y recomendaciones.
+    \item Evaluar el sistema completo con los casos de prueba y medir tiempos de respuesta.
+    \item Revisar seguridad básica: claves API en variables de entorno, validación de entradas y protección contra inyección de prompts.
+    \item Redactar el reporte final, el README del repositorio y la presentación.
+    \item Ensayar la presentación y preparar respuestas a preguntas técnicas.
+\end{itemize}
+\textbf{Criterio de aceptación:} demostración que se ejecuta de inicio a fin, reporte completo y repositorio reproducible.
+
+\subsection*{Ceremonias por sprint}
+\begin{itemize}[noitemsep]
+    \item Lunes: planeación del sprint (30 minutos).
+    \item Martes a jueves: daily breve, asincrónico si es necesario.
+    \item Viernes: revisión y retrospectiva (45 minutos).
+\end{itemize}
+
+%-------------------------------------------------------------
+\section{Plan de contingencia para equipo reducido}
+
+Si al inicio solo trabajan dos personas, el alcance se ajusta sin cambiar el sprint plan:
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Debe tener (must have):} modelo predictivo con métricas, asistente LLM básico con prompt estructurado y demostración mínima.
+    \item \textbf{Debería tener (should have):} comparación de estrategias de desbalance y explicabilidad con SHAP.
+    \item \textbf{Puede tener (could have):} RAG sobre manuales, interfaz pulida y análisis de ciberseguridad.
+\end{itemize}
+
+Si se suman integrantes después, se asignan tareas de los niveles ``could have'' y se refuerza la evaluación del asistente.
+
+%-------------------------------------------------------------
+\section{Stack tecnológico}
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Lenguaje y análisis:} Python, pandas, NumPy, matplotlib o seaborn.
+    \item \textbf{Machine Learning:} scikit-learn, XGBoost o LightGBM, SHAP, imbalanced-learn.
+    \item \textbf{LLM:} API de un modelo de lenguaje para llamadas directas, con prompts versionados.
+    \item \textbf{Demostración:} Streamlit o Gradio.
+    \item \textbf{Colaboración:} GitHub, Google Colab o Jupyter, y tablero de tareas.
+\end{itemize}
+
+%-------------------------------------------------------------
+\section{Riesgos y mitigación}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{XXX}
+\toprule
+\textbf{Riesgo} & \textbf{Impacto} & \textbf{Mitigación} \\
+\midrule
+Integrantes que no se suman & Carga de trabajo mayor & Plan de contingencia con prioridades \\
+Dataset poco representativo & Modelo que no generaliza & Documentar limitaciones y validar con un segundo dataset \\
+Alucinaciones del LLM & Recomendaciones incorrectas & Formato restringido, casos de prueba y revisión humana \\
+Desbalance extremo de clases & Recall bajo & Pesos de clase, SMOTE y métrica de recall \\
+Tiempo insuficiente & Entregas incompletas & Sprints cortos, alcance por prioridades y revisión semanal \\
+Costo de la API del LLM & Presupuesto & Usar modelos económicos y limitar llamadas en pruebas \\
+\bottomrule
+\end{tabularx}
+\caption{Riesgos principales.}
+\end{table}
+
+%-------------------------------------------------------------
+\section{Métricas de éxito}
+
+\begin{itemize}[noitemsep]
+    \item \textbf{Modelo predictivo:} recall de la clase de falla, F1, PR-AUC y número de falsas alarmas.
+    \item \textbf{Asistente LLM:} porcentaje de salidas con formato válido y porcentaje de recomendaciones consideradas correctas en los casos de prueba.
+    \item \textbf{Proyecto:} cumplimiento de entregables por sprint y calidad de la demostración.
+    \item \textbf{Alineación con el ODS 9:} explicación clara de cómo el prototipo contribuye a reducir paros y mejorar la eficiencia de la infraestructura.
+\end{itemize}
+
+%-------------------------------------------------------------
+\section{Consideraciones de seguridad y ética}
+
+\begin{itemize}[noitemsep]
+    \item Usar solo datos públicos o anonimizados, sin información sensible de empresas ni de personas.
+    \item No almacenar claves de API en el código; usar variables de entorno.
+    \item Validar y limitar las entradas al asistente para reducir el riesgo de inyección de prompts.
+    \item Presentar las recomendaciones como apoyo a la decisión humana, nunca como una orden automática.
+    \item Documentar explícitamente las limitaciones del modelo y del dataset.
+\end{itemize}
+
+%-------------------------------------------------------------
+\section{Referencias}
+
+\begin{itemize}[noitemsep]
+    \item Naciones Unidas. \textit{Objetivo 9: Industria, innovación e infraestructura}. \url{https://sdgs.un.org/goals/goal9}
+    \item Matzka, S. \textit{AI4I 2020 Predictive Maintenance Dataset}. UCI Machine Learning Repository.
+    \item Saxena, A., y Goebel, K. \textit{Turbofan Engine Degradation Simulation Data Set (C-MAPSS)}. NASA Prognostics Data Repository.
+\end{itemize}
+
+\end{document}

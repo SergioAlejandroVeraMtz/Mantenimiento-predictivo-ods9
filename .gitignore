@@ -1,0 +1,28 @@
+# Entorno y credenciales
+.env
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Datos crudos y modelos pesados (no se versionan)
+data/raw/
+data/processed/
+models/*.pkl
+models/*.joblib
+
+# LaTeX (solo se versiona el .tex y el .pdf final)
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Sistema
+.DS_Store
+Thumbs.db
