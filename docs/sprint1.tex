@@ -1,0 +1,113 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{azul}{RGB}{31,78,121}
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\renewcommand{\contentsname}{Índice}
+\renewcommand{\tablename}{Cuadro}
+
+\title{\textbf{Sprint 1: Comprensión del problema y datos}}
+\author{Mantenimiento predictivo inteligente \\ Alejandro e Iván Cortés}
+\date{30 de noviembre al 4 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Objetivo del sprint}
+Tener el problema delimitado, un dataset analizado y una línea base medida. Cada integrante trabaja en sus tareas de forma independiente, en su propia rama, y solo se junta en la revisión del viernes.
+
+\section*{Reglas de trabajo}
+\begin{itemize}[noitemsep]
+    \item Cada persona descarga el dataset por su cuenta. No hay que esperar a que el otro lo suba.
+    \item Cada integrante trabaja en su rama y sube sus archivos sin tocar los del otro.
+    \item Las tareas de cada persona se pueden hacer en cualquier orden dentro de la semana.
+    \item La reunión del viernes es para revisar, no para desbloquear tareas.
+\end{itemize}
+
+\section*{Alejandro: Machine Learning}
+Rama sugerida: \texttt{feature/baseline-alejandro}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
+\midrule
+A1 & Definir la pregunta de investigación y la meta del ODS 9 que se atiende (9.1, 9.2 o 9.4). & Párrafo en el README \\
+A2 & Preparar el entorno con \texttt{requirements.txt} y confirmar que las librerías instalan sin errores. & Entorno verificado \\
+A3 & Descargar AI4I 2020 por cuenta propia y colocarlo en \texttt{data/raw/}. & Archivo CSV local \\
+A4 & Escribir la función de partición estratificada de entrenamiento y prueba. & \texttt{src/} con función documentada \\
+A5 & Implementar la línea base con regresión logística. & Modelo entrenado \\
+A6 & Calcular recall, F1, PR-AUC y matriz de confusión sobre la partición de prueba. & \texttt{notebooks/02\_baseline.ipynb} \\
+A7 & Proponer la meta de recall para el Sprint 2 con base en la línea base. & Número propuesto en el reporte \\
+\bottomrule
+\end{tabularx}
+\caption{Tareas de Alejandro.}
+\end{table}
+
+\section*{Iván: Ciencia de datos}
+Rama sugerida: \texttt{feature/eda-ivan}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
+\midrule
+I1 & Descargar AI4I 2020 por cuenta propia y colocarlo en \texttt{data/raw/}. & Archivo CSV local \\
+I2 & Documentar licencia, origen y significado de cada variable. & Diccionario en \texttt{data/README.md} \\
+I3 & Revisar valores faltantes, duplicados y tipos de datos. & Sección del EDA \\
+I4 & Analizar outliers en temperatura, torque, velocidad y desgaste. & Gráficas en el EDA \\
+I5 & Medir el desbalance de la clase de falla y explicarlo. & Porcentaje y gráfica de clases \\
+I6 & Calcular correlaciones entre variables y con la falla. & Matriz de correlación \\
+I7 & Crear la plantilla del reporte de sprint en \texttt{docs/}. & Archivo de plantilla \\
+I8 & Crear el tablero de tareas con las tareas de esta semana. & Enlace al tablero \\
+\bottomrule
+\end{tabularx}
+\caption{Tareas de Iván.}
+\end{table}
+
+Las tareas de Iván se entregan en \texttt{notebooks/01\_eda.ipynb}. Las de Alejandro, en \texttt{notebooks/02\_baseline.ipynb}. Cada notebook debe correr de principio a fin desde un entorno limpio.
+
+\section*{Calendario}
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Día} & \textbf{Actividad} \\
+\midrule
+Lunes 30 nov & Planeación (30 min). Cada quien descarga su copia del dataset y empieza sus tareas 1 y 2. \\
+Martes 1 dic & Alejandro: A2, A4. Iván: I2, I3. \\
+Miércoles 2 dic & Alejandro: A5, A6. Iván: I4, I5. \\
+Jueves 3 dic & Alejandro: A7. Iván: I6, I7, I8. Ambos suben su rama. \\
+Viernes 4 dic & Revisión (30 min) y retrospectiva (15 min). Se mergean las ramas y se actualiza el README. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Criterios de aceptación}
+\begin{itemize}[noitemsep]
+    \item \texttt{01\_eda.ipynb} corre sin errores desde un entorno limpio.
+    \item \texttt{02\_baseline.ipynb} corre sin errores y reporta recall, F1, PR-AUC y matriz de confusión.
+    \item El README explica el problema y el dataset.
+    \item Las dos ramas están integradas en \texttt{main} el viernes.
+\end{itemize}
+
+\section*{Git: subir el trabajo}
+\begin{enumerate}[noitemsep]
+    \item Crear la rama de cada quien: \texttt{git checkout -b feature/eda-ivan} o \texttt{git checkout -b feature/baseline-alejandro}.
+    \item Subir solo tus archivos: \texttt{git add <archivos>}, \texttt{git commit -m "mensaje"} y \texttt{git push -u origin <rama>}.
+    \item Al final de la semana, abrir un pull request de cada rama hacia \texttt{main}.
+    \item Revisar el pull request del otro y aprobarlo el viernes.
+\end{enumerate}
+
+\end{document}
