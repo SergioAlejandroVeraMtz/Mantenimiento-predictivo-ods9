@@ -1,0 +1,123 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\renewcommand{\tablename}{Cuadro}
+
+\title{\textbf{Sprint 2: Modelo predictivo}}
+\author{Mantenimiento predictivo inteligente \\ Alejandro, Iván Cortés e \mbox{[Integrante 3]}}
+\date{7 al 11 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Objetivo del sprint}
+Entrenar y evaluar modelos que detecten fallas con buen recall, y explicar sus predicciones. Cada integrante trabaja en su rama y sin esperar a los demás. Los insumos de este sprint salen del dataset y de la partición que ya quedaron listos en el Sprint 1.
+
+\section*{Reglas de trabajo}
+\begin{itemize}[noitemsep]
+    \item Todos parten del dataset AI4I 2020 y de la partición estratificada de \texttt{src/}, sin esperar a que otro integrante termine.
+    \item Cada persona trabaja en su rama y no modifica los archivos de los demás.
+    \item Las métricas se calculan siempre sobre la misma partición de prueba, para que sean comparables.
+    \item El modelo final se elige por recall en la clase de falla, con F1 y PR-AUC como respaldo.
+\end{itemize}
+
+\section*{Alejandro: modelo predictivo}
+Rama sugerida: \texttt{feature/modelos-alejandro}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
+\midrule
+A1 & Entrenar Random Forest con las variables originales del dataset. & Modelo y métricas \\
+A2 & Entrenar XGBoost o LightGBM con las variables originales. & Modelo y métricas \\
+A3 & Comparar pesos de clase contra SMOTE dentro de la validación cruzada estratificada. & Tabla comparativa \\
+A4 & Ajustar hiperparámetros del mejor modelo con validación cruzada. & Mejores parámetros registrados \\
+A5 & Elegir el modelo final y reportar matriz de confusión, recall, F1 y PR-AUC. & \texttt{notebooks/03\_modelos.ipynb} \\
+\bottomrule
+\end{tabularx}
+\caption{Tareas de Alejandro.}
+\end{table}
+
+\section*{Iván Cortés: ingeniería de variables}
+Rama sugerida: \texttt{feature/features-ivan}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
+\midrule
+I1 & Crear diferencia entre temperatura del proceso y del aire. & Variable nueva documentada \\
+I2 & Crear indicadores de carga: torque por velocidad de rotación. & Variable nueva documentada \\
+I3 & Crear indicador de desgaste de herramienta por rangos. & Variable nueva documentada \\
+I4 & Probar las variables nuevas con regresión logística y comparar contra la línea base del Sprint 1. & Tabla de métricas \\
+I5 & Documentar qué variables aportan y cuáles no, con justificación. & Sección en \texttt{notebooks/04\_features.ipynb} \\
+\bottomrule
+\end{tabularx}
+\caption{Tareas de Iván.}
+\end{table}
+
+\section*{\mbox{[Integrante 3]}: explicabilidad y casos de prueba}
+Rama sugerida: \texttt{feature/explicabilidad-integrante3}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
+\midrule
+C1 & Seleccionar de 20 a 30 filas del dataset con distintos niveles de riesgo. & Archivo en \texttt{data/casos\_prueba/} \\
+C2 & Escribir la respuesta esperada de cada caso: nivel de riesgo y variables clave. & Casos documentados \\
+C3 & Crear el script que valida que la salida del asistente sea JSON válido con los campos requeridos. & \texttt{src/validar\_salida.py} \\
+C4 & Preparar la función de SHAP sobre un modelo de árbol, reutilizable por el resto del equipo. & \texttt{src/explicabilidad.py} \\
+C5 & Documentar cómo leer las gráficas de SHAP para una persona de planta. & Sección en el README \\
+\bottomrule
+\end{tabularx}
+\caption{Tareas del integrante 3.}
+\end{table}
+
+Las tareas C1 a C3 no dependen de ningún modelo, así que pueden empezar el lunes. La tarea C4 se prueba con el modelo de Alejandro cuando esté disponible, o con uno propio mientras tanto.
+
+\section*{Calendario}
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Día} & \textbf{Actividad} \\
+\midrule
+Lunes 7 dic & Planeación (30 min). Cada quien arranca sus primeras tareas: A1, I1, C1. \\
+Martes 8 dic & Alejandro: A2. Iván: I2, I3. Integrante 3: C2, C3. \\
+Miércoles 9 dic & Alejandro: A3. Iván: I4. Integrante 3: C4. \\
+Jueves 10 dic & Alejandro: A4, A5. Iván: I5. Integrante 3: C5. Todos suben su rama. \\
+Viernes 11 dic & Revisión (30 min) con resultados. Retrospectiva (15 min). Se abren los pull requests y se integran. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Criterios de aceptación}
+\begin{itemize}[noitemsep]
+    \item Modelo final con recall en la clase de falla igual o mayor a la meta acordada en el Sprint 1.
+    \item Matriz de confusión, recall, F1 y PR-AUC reportados sobre la misma partición de prueba.
+    \item Explicación SHAP del modelo final y casos de prueba listos para el Sprint 3.
+    \item Los notebooks corren de principio a fin desde un entorno limpio.
+\end{itemize}
+
+\section*{Git: subir el trabajo}
+\begin{enumerate}[noitemsep]
+    \item Actualizar \texttt{main}: \texttt{git checkout main} y \texttt{git pull origin main}.
+    \item Crear tu rama desde \texttt{main}, según la tabla de arriba.
+    \item Subir solo tus archivos y abrir un pull request hacia \texttt{main} el jueves o viernes.
+\end{enumerate}
+
+\end{document}

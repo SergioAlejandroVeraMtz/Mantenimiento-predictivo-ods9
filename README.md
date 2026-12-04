@@ -141,9 +141,8 @@ streamlit run src/app.py
 | Integrante | Rol |
 |------------|-----|
 | Alejandro | Líder de proyecto, ML y LLM |
-| *[Integrante 2]* | Ciencia de datos |
-| *[Integrante 3]* | Ingeniería de LLM |
-| *[Integrante 4]* | Despliegue y documentación |
+| Iván Cortés ([@IvanCortes27](https://github.com/IvanCortes27)) | Ciencia de datos e ingeniería de variables |
+| *[Integrante 3]* | Explicabilidad y evaluación del asistente |
 
 Proyecto desarrollado en el marco del **Samsung Innovation Campus**.
 
