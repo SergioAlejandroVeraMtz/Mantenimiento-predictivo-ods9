@@ -73,7 +73,7 @@ resultados = {
     "f1_falla": f1_score(y_test, y_pred),
     "pr_auc": average_precision_score(y_test, y_prob),
 }
-pd.Series(resultados).round(4)
+print(pd.Series(resultados).round(4))
 
 # %%
 print(confusion_matrix(y_test, y_pred))
