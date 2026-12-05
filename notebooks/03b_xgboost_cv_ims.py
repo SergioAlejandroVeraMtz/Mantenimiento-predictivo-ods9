@@ -1,9 +1,11 @@
 # %% [markdown]
-# # 03b · XGBoost con validación temporal dentro del set 1 (Sprint 2, A2)
+# # 03b · XGBoost con validación entre rodamientos dentro del set 1 (Sprint 2, A2)
 #
 # - Solo usa el set 1. El set 2 NO se toca aquí: se reserva para la evaluación final (A5).
-# - Validación: TimeSeriesSplit ordenado por tiempo (cada pliegue entrena con el pasado
-#   y valida con lo que sigue).
+# - Validación: leave-one-bearing-out. Entrena con un rodamiento y valida con el otro,
+#   y luego al revés. Así nunca hay filas del mismo rodamiento en ambos lados.
+# - Motivo: las fallas están al final de cada serie. Con cortes solo temporales,
+#   el entrenamiento nunca contiene una falla y el modelo no puede aprender.
 # - Etiqueta: últimas 144 mediciones de cada rodamiento que falla (ver data/README.md).
 # - Features: las mismas de src/features.py que usa A1.
 #
@@ -16,45 +18,36 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.append(str(RAIZ / "src"))
 
-import numpy as np
 import pandas as pd
-from sklearn.metrics import average_precision_score, recall_score, f1_score
-from sklearn.model_selection import TimeSeriesSplit
+from sklearn.metrics import average_precision_score, f1_score, recall_score
 from xgboost import XGBClassifier
 
 from ims import cargar
 
 # %% [markdown]
-# ## 1. Cargar el set 1 y ordenarlo por tiempo
+# ## 1. Cargar el set 1
 
 # %%
-df = cargar("set1").sort_values("tiempo").reset_index(drop=True)
+df = cargar("set1")
 columnas_features = [c for c in df.columns if c not in {"tiempo", "rodamiento", "rms_total", "set", "y"}]
-X = df[columnas_features]
-y = df["y"]
 
-print("Filas:", len(df), "| fallas:", int(y.sum()))
+print("Filas:", len(df), "| fallas:", int(df["y"].sum()))
+print(df.groupby("rodamiento")["y"].agg(["count", "sum"]))
 print("Features:", columnas_features)
 
 # %% [markdown]
-# ## 2. Validación temporal interna (4 pliegues)
+# ## 2. Validación entre rodamientos (2 pliegues)
 #
-# `scale_pos_weight` se calcula con los datos de entrenamiento de cada pliegue,
-# para compensar que las fallas son pocas.
+# `scale_pos_weight` se calcula con los datos de entrenamiento de cada pliegue.
 
 # %%
-tscv = TimeSeriesSplit(n_splits=4)
 filas = []
 
-for pliegue, (idx_train, idx_val) in enumerate(tscv.split(X), start=1):
-    X_tr, y_tr = X.iloc[idx_train], y.iloc[idx_train]
-    X_va, y_va = X.iloc[idx_val], y.iloc[idx_val]
+for rodamiento in df["rodamiento"].unique():
+    es_val = df["rodamiento"] == rodamiento
+    tr, va = df[~es_val], df[es_val]
 
-    if y_tr.sum() == 0 or y_va.sum() == 0:
-        filas.append({"pliegue": pliegue, "nota": "sin fallas en entrenamiento o validación"})
-        continue
-
-    pesos = (y_tr == 0).sum() / (y_tr == 1).sum()
+    pesos = (tr["y"] == 0).sum() / (tr["y"] == 1).sum()
     modelo = XGBClassifier(
         n_estimators=300,
         max_depth=4,
@@ -63,37 +56,35 @@ for pliegue, (idx_train, idx_val) in enumerate(tscv.split(X), start=1):
         eval_metric="logloss",
         random_state=42,
     )
-    modelo.fit(X_tr, y_tr)
+    modelo.fit(tr[columnas_features], tr["y"])
 
-    prob = modelo.predict_proba(X_va)[:, 1]
+    prob = modelo.predict_proba(va[columnas_features])[:, 1]
     pred = (prob >= 0.5).astype(int)
-    falsas = int(((pred == 1) & (y_va == 0)).sum())
 
     filas.append({
-        "pliegue": pliegue,
-        "filas_val": len(X_va),
-        "fallas_val": int(y_va.sum()),
-        "recall": recall_score(y_va, pred),
-        "f1": f1_score(y_va, pred),
-        "pr_auc": average_precision_score(y_va, prob),
-        "falsas_alarmas": falsas,
+        "validado_en": rodamiento,
+        "filas_val": len(va),
+        "fallas_val": int(va["y"].sum()),
+        "recall": recall_score(va["y"], pred),
+        "f1": f1_score(va["y"], pred),
+        "pr_auc": average_precision_score(va["y"], prob),
+        "falsas_alarmas": int(((pred == 1) & (va["y"] == 0)).sum()),
     })
 
 resultados_cv = pd.DataFrame(filas)
 print(resultados_cv.round(3).to_string(index=False))
 
 # %% [markdown]
-# ## 3. Promedio de los pliegues válidos
+# ## 3. Promedio de los pliegues
 #
-# Advertencia: con pocas fallas por pliegue, estos promedios son muy inestables.
-# Sirven para comparar con A1 dentro del mismo set, no como cifra final.
+# Advertencia: cada pliegue tiene una sola falla. Estos promedios son muy inestables.
+# Sirven para comparar con A1 dentro del set 1, no como cifra final.
 
 # %%
-validos = resultados_cv.dropna(subset=["recall"])
-print(validos[["recall", "f1", "pr_auc", "falsas_alarmas"]].mean().round(3))
+print(resultados_cv[["recall", "f1", "pr_auc", "falsas_alarmas"]].mean().round(3))
 
 # %% [markdown]
 # ## 4. Resultados de A2
 #
-# Completar después de ejecutar: promedio del recall, PR-AUC y falsas alarmas
-# de la validación temporal interna, y comparación con A1.
+# Completar después de ejecutar: promedio de recall, PR-AUC y falsas alarmas
+# de la validación interna, y comparación con A1.
