@@ -75,5 +75,16 @@ print(classification_report(y_val, y_pred, digits=3))
 # %% [markdown]
 # ## 4. Conclusión (A7)
 #
-# Escribir aquí el recall, la precision y las falsas alarmas de la línea base,
-# junto con la meta del Sprint 2 que se propone a partir de estos resultados.
+# Resultados de la línea base (set 2 como validación):
+# - Recall de falla: 0.986 (142 de 144 mediciones de falla).
+# - Precisión de falla: 0.319. Genera 303 falsas alarmas sobre 3,792 mediciones sanas.
+# - F1 de falla: 0.482. PR-AUC: 0.733, frente a un azar de 0.037.
+#
+# Advertencias para el reporte:
+# - El set 2 tiene una sola falla. Las 144 mediciones positivas son de un mismo
+#   rodamiento y son consecutivas, así que equivalen a un solo evento.
+# - Las mediciones positivas no son independientes, por lo que el número de filas
+#   no refleja el número de eventos.
+#
+# Propuesta para la meta del Sprint 2: mantener recall >= 0.80 y reducir las falsas
+# alarmas. La meta en número se decide con el equipo.
