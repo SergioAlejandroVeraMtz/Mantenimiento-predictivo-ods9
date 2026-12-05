@@ -57,7 +57,7 @@ probs = {"pesos_clase": [], "smote": []}
 verdades = []
 rodamientos_val = []
 
-for rodamiento in ["3", "4"]:
+for rodamiento in [3, 4]:
     es_val = df["rodamiento"] == rodamiento
     tr, va = df[~es_val], df[es_val]
 
