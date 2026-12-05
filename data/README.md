@@ -78,3 +78,18 @@ Los rodamientos que no fallan no tienen evento de falla en el set, así que se t
 - **Dato adicional:** el último archivo del set 3 (2004.04.18 02:42:55) tiene un RMS cercano a cero, por lo que no es confiable como medición.
 - **Condición para reincorporarlo:** justificar la fecha de falla con la fuente oficial del dataset antes de usarlo.
 - **Pendiente general:** revisar la tendencia de RMS de los sets 1 y 2 con el mismo método, antes de entrenar. Así confirmamos que las fechas del README coinciden con la señal.
+
+## Resultados del chequeo de tendencia (sets 1 y 2)
+
+Canal del chequeo: set 1 rodamiento 3 = canal 5; set 1 rodamiento 4 = canal 7; set 2 rodamiento 1 = canal 1.
+
+| Set y rodamiento | Archivos | RMS promedio, primer 10% | RMS promedio, últimas 24 h | Pico de RMS (fecha) | Lectura |
+|---|---|---|---|---|---|
+| Set 1, rodamiento 3 | 2,156 | 0.1389 | 0.2760 | 0.5936 (2003-11-25 23:39:56) | Coincide con el fin del experimento. |
+| Set 1, rodamiento 4 | 2,156 | 0.1183 | 0.1998 | 0.2373 (2003-10-22 14:04:13) | La degradación sube al final, pero el pico máximo es un transitorio al inicio. |
+| Set 2, rodamiento 1 | 984 | 0.0777 | 0.1996 | 0.7250 (2004-02-19 05:42:39) | Coincide con el fin del experimento. |
+
+**Conclusiones:**
+- Las fechas de falla del README coinciden con la tendencia en los rodamientos 3 del set 1 y 1 del set 2.
+- En el set 1, rodamiento 4, el pico de RMS está al inicio, en un transitorio que el filtro de artefactos (cerca de cero) no detecta. Iván debe revisarlo en el EDA y decidir si se deja, se recorta o se documenta.
+- Con esto, el set 3 sigue excluido, y los sets 1 y 2 quedan validados para la etiqueta de 24 horas.
