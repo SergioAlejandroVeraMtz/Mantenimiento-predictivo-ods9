@@ -23,17 +23,23 @@ unzip ~/Downloads/IMS.zip -d data/raw/
 ls data/raw/IMS
 ```
 
-## Verificar antes de usarlo
+## Estructura verificada (README oficial del zip)
 
-Revisa el README que viene dentro del zip y confirma:
-- La frecuencia de muestreo y la cantidad de puntos por archivo.
-- Cuántos canales tiene cada conjunto de prueba (los sets no tienen la misma cantidad de sensores).
-- Cuándo ocurre la falla de cada rodamiento. **Esta información no viene en los archivos**, así que hay que documentarla en el reporte a partir de la fuente oficial.
+- **Montaje:** cuatro rodamientos en un eje a 2000 RPM, con carga radial de 6000 lb. Rodamientos Rexnord ZA-2115.
+- **Muestreo:** cada archivo es una captura de 1 segundo con **20,480 puntos a 20 kHz**, en formato ASCII. El nombre del archivo es la fecha y hora de la medición.
+- **Intervalo:** cada 10 minutos. En el set 1, los primeros 43 archivos son cada 5 minutos.
 
-## Reglas de uso
+| Set | Periodo | Archivos | Canales | Falla al final de la prueba |
+|---|---|---|---|---|
+| **1** (principal) | 22 oct a 25 nov 2003 | 2,156 | 8 (2 por rodamiento: ejes x e y) | Rodamiento 3 (defecto de pista interna) y rodamiento 4 (defecto de elemento rodante) |
+| **2** (validación) | 12 a 19 feb 2004 | 984 | 4 (1 por rodamiento) | Rodamiento 1 (defecto de pista externa) |
+| **3** (validación) | 4 mar a 4 abr 2004 | 4,448 | 4 (1 por rodamiento) | Rodamiento 3 (defecto de pista externa) |
 
-- Documentar la licencia y las limitaciones del dataset en el reporte final.
-- Partir los datos por **tiempo** (entrenamiento con lo más antiguo, prueba con lo más reciente), nunca al azar, para no mezclar el pasado con el futuro.
+Canales del set 1: rodamiento 1 = canales 1 y 2, rodamiento 2 = 3 y 4, rodamiento 3 = 5 y 6, rodamiento 4 = 7 y 8.
+
+> ⚠️ **Limitación importante:** el dataset tiene solo **4 fallas en total** (2 en el set 1, 1 en el set 2 y 1 en el set 3). Con tan pocos eventos, las métricas de validación son muy inestables. El reporte final debe presentar esta limitación y, de preferencia, evaluar por rodamiento completo, no solo por ventana.
+
+**Referencia:** Hai Qiu, Jay Lee, Jing Lin. "Wavelet Filter-based Weak Signature Detection Method and its Application on Roller Bearing Prognostics." *Journal of Sound and Vibration* 289 (2006) 1066-1090.
 
 ## Datasets evaluados
 
@@ -53,3 +59,44 @@ Revisa el README que viene dentro del zip y confirma:
 - **Motivo:** el set 1 tiene pausas entre días (2,156 archivos en 34 días de calendario). Con 24 horas de reloj, el último día solo aporta 39 mediciones (unas 6.5 horas de grabación). Contar mediciones evita que las pausas nocturnas recorten la etapa de degradación.
 - **Equivalencia:** 144 mediciones a una cada 10 minutos = 24 horas de grabación. En el set 2 ambas reglas coinciden.
 - **Reporte:** "24 horas" se refiere a 24 horas de operación registrada, no de reloj.
+
+## Conteo verificado y exclusión del set 3
+
+| Set | Archivos en la carpeta | Archivos usados | Notas |
+|---|---|---|---|
+| 1 | 2,156 | 2,156 | Coincide con el README. |
+| 2 | 984 | 984 | Coincide con el README. |
+| 3 | 6,324 (carpeta `4th_test/txt`) | **4,448** (hasta 2004.04.04 19:01:57) | La carpeta incluye 1,876 archivos posteriores (del 4 al 18 de abril de 2004) que el README no describe. Se excluyen. |
+
+**Motivo del corte:** el README dice que la falla del rodamiento 3 del set 3 ocurre al final del experimento, que termina el 4 de abril a las 19:01:57. Incluir los archivos posteriores movería esa falla y la etiqueta de 24 horas quedaría mal.
+
+**Momento de falla por rodamiento (último archivo del experimento):**
+- Set 1, rodamiento 3: último archivo del set 1 (falla en pista interna).
+- Set 1, rodamiento 4: último archivo del set 1 (falla en elemento rodante).
+- Set 2, rodamiento 1: 2004.02.19 06:22:39 (falla en pista externa).
+- Set 3, rodamiento 3: 2004.04.04 19:01:57 (falla en pista externa).
+
+Los rodamientos que no fallan no tienen evento de falla en el set, así que se tratan como sanos durante toda la prueba.
+
+## Decisión sobre el set 3 (excluido)
+
+- **Decisión:** el set 3 queda fuera de entrenamiento y validación por ahora. Entrenamiento: set 1. Validación: set 2.
+- **Motivo:** la tendencia de RMS del rodamiento 3 (canal 3) se mantiene plana hasta mediados de abril de 2004 y sube de forma clara a partir del 15 de abril, no alrededor del 4 de abril que indica el README. Con el corte del README, la etiqueta de 24 horas quedaría asignada a días sanos. Con el final de los archivos, quedaría en un punto que el README no documenta. Ninguna de las dos fechas es defendible sin más información.
+- **Dato adicional:** el último archivo del set 3 (2004.04.18 02:42:55) tiene un RMS cercano a cero, por lo que no es confiable como medición.
+- **Condición para reincorporarlo:** justificar la fecha de falla con la fuente oficial del dataset antes de usarlo.
+- **Pendiente general:** revisar la tendencia de RMS de los sets 1 y 2 con el mismo método, antes de entrenar. Así confirmamos que las fechas del README coinciden con la señal.
+
+## Resultados del chequeo de tendencia (sets 1 y 2)
+
+Canal del chequeo: set 1 rodamiento 3 = canal 5; set 1 rodamiento 4 = canal 7; set 2 rodamiento 1 = canal 1.
+
+| Set y rodamiento | Archivos | RMS promedio, primer 10% | RMS promedio, últimas 24 h | Pico de RMS (fecha) | Lectura |
+|---|---|---|---|---|---|
+| Set 1, rodamiento 3 | 2,156 | 0.1389 | 0.2760 | 0.5936 (2003-11-25 23:39:56) | Coincide con el fin del experimento. |
+| Set 1, rodamiento 4 | 2,156 | 0.1183 | 0.1998 | 0.2373 (2003-10-22 14:04:13) | La degradación sube al final, pero el pico máximo es un transitorio al inicio. |
+| Set 2, rodamiento 1 | 984 | 0.0777 | 0.1996 | 0.7250 (2004-02-19 05:42:39) | Coincide con el fin del experimento. |
+
+**Conclusiones:**
+- Las fechas de falla del README coinciden con la tendencia en los rodamientos 3 del set 1 y 1 del set 2.
+- En el set 1, rodamiento 4, el pico de RMS está al inicio, en un transitorio que el filtro de artefactos (cerca de cero) no detecta. Iván debe revisarlo en el EDA y decidir si se deja, se recorta o se documenta.
+- Con esto, el set 3 sigue excluido, y los sets 1 y 2 quedan validados para la etiqueta de 24 horas.
