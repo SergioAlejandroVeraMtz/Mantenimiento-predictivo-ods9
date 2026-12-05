@@ -34,3 +34,15 @@ Revisa el README que viene dentro del zip y confirma:
 
 - Documentar la licencia y las limitaciones del dataset en el reporte final.
 - Partir los datos por **tiempo** (entrenamiento con lo más antiguo, prueba con lo más reciente), nunca al azar, para no mezclar el pasado con el futuro.
+
+## Datasets evaluados
+
+| Dataset | Tipo de dato | Decisión | Motivo |
+|---|---|---|---|
+| **IMS Bearings** (NASA) | Real: vibración de rodamientos hasta la falla | ✅ **Usado** | Mediciones de laboratorio, dominio público, caso clásico de mantenimiento predictivo. |
+| AI4I 2020 Predictive Maintenance | **Sintético** (generado por simulación) | ❌ Descartado | Viola la regla de no usar datos sintéticos en ninguna parte del proyecto. |
+| NASA C-MAPSS | Simulado (modelo de degradación de turbofan) | ❌ Descartado | Es simulado, no medido. |
+| Predictive maintenance dataset (Mendeley, 2026) | **Sintético** (declarado por su autor) | ❌ Descartado | Es una copia sintética de AI4I. |
+| CWRU Bearing Data Center | Real: vibración de rodamientos con fallas inducidas en laboratorio | 🔎 Respaldo, sin verificar | Alternativa real si IMS no funciona. Falta confirmar licencia y condiciones de uso en la fuente oficial. |
+
+> Esta tabla se actualiza si el equipo cambia de dataset. Cualquier dato nuevo debe pasar la revisión de origen real antes de entrar al repo.
