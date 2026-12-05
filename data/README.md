@@ -46,3 +46,10 @@ Revisa el README que viene dentro del zip y confirma:
 | CWRU Bearing Data Center | Real: vibración de rodamientos con fallas inducidas en laboratorio | 🔎 Respaldo, sin verificar | Alternativa real si IMS no funciona. Falta confirmar licencia y condiciones de uso en la fuente oficial. |
 
 > Esta tabla se actualiza si el equipo cambia de dataset. Cualquier dato nuevo debe pasar la revisión de origen real antes de entrar al repo.
+
+## Regla de etiqueta (decisión confirmada)
+
+- **Etiqueta:** las últimas **144 mediciones** de cada rodamiento que falla son 1; el resto son 0.
+- **Motivo:** el set 1 tiene pausas entre días (2,156 archivos en 34 días de calendario). Con 24 horas de reloj, el último día solo aporta 39 mediciones (unas 6.5 horas de grabación). Contar mediciones evita que las pausas nocturnas recorten la etapa de degradación.
+- **Equivalencia:** 144 mediciones a una cada 10 minutos = 24 horas de grabación. En el set 2 ambas reglas coinciden.
+- **Reporte:** "24 horas" se refiere a 24 horas de operación registrada, no de reloj.
