@@ -93,5 +93,15 @@ print("Mejores parámetros (por PR-AUC promedio):", parametros_elegidos)
 # %% [markdown]
 # ## 4. Resultados de A4
 #
-# Completar después de ejecutar: parámetros elegidos, su recall, PR-AUC y falsas
-# alarmas, y si la mejora frente a los parámetros de A2 es real o ruido de dos pliegues.
+# Parámetros elegidos (mejor PR-AUC promedio, validación entre rodamientos 3 y 4):
+# - max_depth = 6, learning_rate = 0.10, n_estimators = 100
+# - Recall 0.413, F1 0.304, PR-AUC 0.364, falsas alarmas 156 (umbral 0.5)
+#
+# Comparación con A2 (max_depth 4, learning_rate 0.05, n_estimators 300):
+# - PR-AUC 0.235 -> 0.364. Es la mejora más grande de A4.
+# - Recall 0.420 -> 0.413, falsas alarmas 158 -> 156. Prácticamente igual.
+#
+# Lectura: la mejora está en PR-AUC, que mide la calidad del ranking de riesgo sin
+# depender del umbral. Varias combinaciones quedan entre 0.31 y 0.36, así que la
+# diferencia entre las mejores es pequeña. Con dos pliegues y una falla por pliegue,
+# la elección es frágil; el set 2 (A5) es la prueba real.
