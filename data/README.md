@@ -23,17 +23,23 @@ unzip ~/Downloads/IMS.zip -d data/raw/
 ls data/raw/IMS
 ```
 
-## Verificar antes de usarlo
+## Estructura verificada (README oficial del zip)
 
-Revisa el README que viene dentro del zip y confirma:
-- La frecuencia de muestreo y la cantidad de puntos por archivo.
-- Cuántos canales tiene cada conjunto de prueba (los sets no tienen la misma cantidad de sensores).
-- Cuándo ocurre la falla de cada rodamiento. **Esta información no viene en los archivos**, así que hay que documentarla en el reporte a partir de la fuente oficial.
+- **Montaje:** cuatro rodamientos en un eje a 2000 RPM, con carga radial de 6000 lb. Rodamientos Rexnord ZA-2115.
+- **Muestreo:** cada archivo es una captura de 1 segundo con **20,480 puntos a 20 kHz**, en formato ASCII. El nombre del archivo es la fecha y hora de la medición.
+- **Intervalo:** cada 10 minutos. En el set 1, los primeros 43 archivos son cada 5 minutos.
 
-## Reglas de uso
+| Set | Periodo | Archivos | Canales | Falla al final de la prueba |
+|---|---|---|---|---|
+| **1** (principal) | 22 oct a 25 nov 2003 | 2,156 | 8 (2 por rodamiento: ejes x e y) | Rodamiento 3 (defecto de pista interna) y rodamiento 4 (defecto de elemento rodante) |
+| **2** (validación) | 12 a 19 feb 2004 | 984 | 4 (1 por rodamiento) | Rodamiento 1 (defecto de pista externa) |
+| **3** (validación) | 4 mar a 4 abr 2004 | 4,448 | 4 (1 por rodamiento) | Rodamiento 3 (defecto de pista externa) |
 
-- Documentar la licencia y las limitaciones del dataset en el reporte final.
-- Partir los datos por **tiempo** (entrenamiento con lo más antiguo, prueba con lo más reciente), nunca al azar, para no mezclar el pasado con el futuro.
+Canales del set 1: rodamiento 1 = canales 1 y 2, rodamiento 2 = 3 y 4, rodamiento 3 = 5 y 6, rodamiento 4 = 7 y 8.
+
+> ⚠️ **Limitación importante:** el dataset tiene solo **4 fallas en total** (2 en el set 1, 1 en el set 2 y 1 en el set 3). Con tan pocos eventos, las métricas de validación son muy inestables. El reporte final debe presentar esta limitación y, de preferencia, evaluar por rodamiento completo, no solo por ventana.
+
+**Referencia:** Hai Qiu, Jay Lee, Jing Lin. "Wavelet Filter-based Weak Signature Detection Method and its Application on Roller Bearing Prognostics." *Journal of Sound and Vibration* 289 (2006) 1066-1090.
 
 ## Datasets evaluados
 
