@@ -83,6 +83,20 @@ print(classification_report(y, pred, digits=3))
 # %% [markdown]
 # ## 3. Resultados de A5
 #
-# Completar después de ejecutar: recall, precisión, F1, PR-AUC, matriz de confusión y
-# falsas alarmas, comparados con la línea base (regresión logística: recall 0.986,
-# 303 falsas alarmas) y con la meta del Sprint 2 (recall >= 0.80, falsas alarmas <= 150).
+# Resultados sobre el set 2 (XGBoost, umbral 0.5):
+# - Recall de falla: 0.424 (61 de 144 detectadas, 83 perdidas).
+# - Precisión de falla: 0.772. F1: 0.547. PR-AUC: 0.648.
+# - Matriz de confusión: TN 3774, FP 18, FN 83, TP 61.
+# - Falsas alarmas: 18.
+#
+# Frente a la línea base (regresión logística: recall 0.986, 303 falsas alarmas):
+# - Reduce las falsas alarmas en más de 90% (303 -> 18).
+# - Pierde recall: detecta 61 fallas de 144, contra 142 de la línea base.
+#
+# Frente a la meta del Sprint 2:
+# - Falsas alarmas <= 150: cumple (18).
+# - Recall >= 0.80: NO cumple (0.424).
+#
+# Advertencia: el set 2 tiene una sola falla. Este resultado es un solo evento, no una
+# estimación confiable. No se reajustó el umbral con el set 2: cualquier cambio de umbral
+# debe elegirse dentro del set 1 para no contaminar la evaluación.
