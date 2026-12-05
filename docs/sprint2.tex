@@ -107,7 +107,8 @@ Viernes 11 dic & Revisión (30 min) con resultados. Retrospectiva (15 min). Se a
 
 \section*{Criterios de aceptación}
 \begin{itemize}[noitemsep]
-    \item Modelo final con recall en la clase de falla igual o mayor a la meta acordada en el Sprint 1.
+    \item Modelo final con recall en la clase de falla $\geq 0.80$ (la línea base ya lo cumple: 0.838).
+    \item Falsas alarmas $\leq 126$ en la partición de prueba, frente a 347 de la línea base (precision $\geq 0.30$).
     \item Matriz de confusión, recall, F1 y PR-AUC reportados sobre la misma partición de prueba.
     \item Explicación SHAP del modelo final y casos de prueba listos para el Sprint 3.
     \item Los notebooks corren de principio a fin desde un entorno limpio.
