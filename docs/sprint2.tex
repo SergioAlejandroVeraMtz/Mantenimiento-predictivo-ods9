@@ -35,7 +35,7 @@ Etiqueta de falla & Columna \texttt{Machine failure} & Últimas 144 mediciones d
 Variables & Temperatura, torque, velocidad, desgaste & Features de vibración por ventana: RMS, desviación, valor pico, factor de cresta y curtosis \\
 Línea base & Recall 0.838, 347 falsas alarmas (AI4I) & Recall 0.986, 303 falsas alarmas, PR-AUC 0.733 (set 2, orientativo) \\
 Meta de recall & $\geq 0.80$ & $\geq 0.80$ (sin cambio) \\
-Meta de falsas alarmas & $\leq 126$ & \textbf{Pendiente de decisión del líder}: el 126 se calculó sobre AI4I y no es comparable con IMS \\
+Meta de falsas alarmas & $\leq 126$ (AI4I) & $\leq 150$: la mitad de las 303 de la línea base de IMS, con recall $\geq 0.80$ \\
 \bottomrule
 \end{tabularx}
 \caption{Cambios respecto a la versión enviada previamente.}
@@ -133,7 +133,7 @@ Viernes 11 dic & Revisión (30 min) con resultados. Retrospectiva (15 min). Se a
 \section*{Criterios de aceptación}
 \begin{itemize}[noitemsep]
     \item Modelo final con recall en la clase de falla $\geq 0.80$ en el set 2 (la línea base ya lo cumple: 0.986).
-    \item Falsas alarmas en el set 2: meta \textbf{pendiente de confirmar por el líder}. Línea base actual: 303.
+    \item Falsas alarmas en el set 2 $\leq 150$ (la mitad de la línea base de 303), manteniendo recall $\geq 0.80$.
     \item Matriz de confusión, recall, precisión, F1 y PR-AUC reportados sobre el set 2, con la advertencia de una sola falla.
     \item Explicación SHAP del modelo final y casos de prueba listos para el Sprint 3.
     \item Los notebooks corren de principio a fin desde un entorno limpio, con datos reales.
