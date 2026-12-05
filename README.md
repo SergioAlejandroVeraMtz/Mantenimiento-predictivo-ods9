@@ -83,7 +83,17 @@ La propuesta completa está en [`docs/propuesta.pdf`](docs/propuesta.pdf).
 - **Modelo:** recall en la clase de falla (meta inicial ≥ 0.80), F1, PR-AUC y tasa de falsas alarmas.
 - **Asistente:** porcentaje de respuestas con formato JSON válido y revisión manual de casos de prueba.
 
-Los resultados se publicarán aquí al final de cada sprint. *(Pendiente)*
+Resultados de la línea base (regresión logística, entrenamiento con el set 1 y validación con el set 2 de IMS Bearings):
+
+| Métrica | Valor |
+|---|---|
+| Recall de falla | 0.986 |
+| Precisión de falla | 0.319 |
+| F1 de falla | 0.482 |
+| PR-AUC | 0.733 |
+| Falsas alarmas | 303 |
+
+> ⚠️ El set 2 tiene una sola falla, así que estos resultados son orientativos.
 
 ---
 
