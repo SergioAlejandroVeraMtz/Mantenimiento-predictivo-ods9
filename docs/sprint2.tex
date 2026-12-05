@@ -132,12 +132,34 @@ Viernes 11 dic & Revisión (30 min) con resultados. Retrospectiva (15 min). Se a
 
 \section*{Criterios de aceptación}
 \begin{itemize}[noitemsep]
-    \item Modelo final con recall en la clase de falla $\geq 0.80$ en el set 2 (la línea base ya lo cumple: 0.986).
-    \item Falsas alarmas en el set 2 $\leq 150$ (la mitad de la línea base de 303), manteniendo recall $\geq 0.80$.
+    \item Modelo final con recall en la clase de falla $\geq 0.80$ en el set 2: \textbf{no cumple} (0.424). Pendiente de decisión del equipo.
+    \item Falsas alarmas en el set 2 $\leq 150$ (la mitad de la línea base de 303): cumple, con 18.
     \item Matriz de confusión, recall, precisión, F1 y PR-AUC reportados sobre el set 2, con la advertencia de una sola falla.
     \item Explicación SHAP del modelo final y casos de prueba listos para el Sprint 3.
     \item Los notebooks corren de principio a fin desde un entorno limpio, con datos reales.
 \end{itemize}
+
+\section*{Resultados del Sprint 2}
+Modelo final: XGBoost con pesos de clase, parámetros elegidos en A4 (profundidad 6, tasa de aprendizaje 0.10, 100 árboles), umbral 0.5 fijado antes de evaluar. Entrenado con el set 1 y evaluado una sola vez en el set 2.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.2cm}XXX}
+\toprule
+\textbf{Métrica} & \textbf{Modelo final (set 2)} & \textbf{Meta del sprint} & \textbf{Línea base} \\
+\midrule
+Recall de falla & 0.424 & $\geq 0.80$ (no cumple) & 0.986 \\
+Falsas alarmas & 18 & $\leq 150$ (cumple) & 303 \\
+Precisión de falla & 0.772 & -- & 0.319 \\
+PR-AUC & 0.648 & -- & 0.733 \\
+\bottomrule
+\end{tabularx}
+\caption{Resultados del modelo final frente a la meta y a la línea base.}
+\end{table}
+
+El modelo reduce las falsas alarmas de 303 a 18, pero detecta 61 de las 144 mediciones de falla del set 2. Esa es la principal limitación del sprint. El set 2 tiene una sola falla, así que estos resultados son orientativos.
+
+\textbf{Pendiente de decisión del equipo:} si la meta de recall $\geq 0.80$ se mantiene o se ajusta con justificación. Cualquier cambio de umbral debe elegirse dentro del set 1, sin volver a mirar el set 2.
 
 \section*{Git: subir el trabajo}
 \begin{enumerate}[noitemsep]
