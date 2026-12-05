@@ -90,5 +90,12 @@ print(resultados_cv[["recall", "f1", "pr_auc", "falsas_alarmas"]].mean().round(3
 # %% [markdown]
 # ## 4. Resultados de A2
 #
-# Completar después de ejecutar: promedio de recall, PR-AUC y falsas alarmas
-# de la validación interna, y comparación con A1.
+# Validación entre rodamientos dentro del set 1 (solo rodamientos 3 y 4 tienen falla):
+# - Validado en rodamiento 3: recall 0.188, F1 0.249, PR-AUC 0.267, 46 falsas alarmas.
+# - Validado en rodamiento 4: recall 0.653, F1 0.370, PR-AUC 0.202, 270 falsas alarmas.
+# - Promedio: recall 0.420, F1 0.309, PR-AUC 0.235, 158 falsas alarmas.
+#
+# Comparación con A1 (Random Forest, evaluado en set 2): recall 0.312, 3 falsas alarmas.
+# Los dos números no son comparables directamente: A1 se evaluó en el set 2 y A2 dentro
+# del set 1. Lectura: XGBoost detecta más fallas que A1 en el set 1, pero genera muchas
+# más falsas alarmas. El ajuste de umbral (A3) es el siguiente paso.
