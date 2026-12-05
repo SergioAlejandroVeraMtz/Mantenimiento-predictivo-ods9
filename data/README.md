@@ -53,7 +53,14 @@ Canales del set 1: rodamiento 1 = canales 1 y 2, rodamiento 2 = 3 y 4, rodamient
 
 > Esta tabla se actualiza si el equipo cambia de dataset. Cualquier dato nuevo debe pasar la revisión de origen real antes de entrar al repo.
 
-## Conteo verificado y corte del set 3 (propuesta, pendiente de confirmación)
+## Regla de etiqueta (decisión confirmada)
+
+- **Etiqueta:** las últimas **144 mediciones** de cada rodamiento que falla son 1; el resto son 0.
+- **Motivo:** el set 1 tiene pausas entre días (2,156 archivos en 34 días de calendario). Con 24 horas de reloj, el último día solo aporta 39 mediciones (unas 6.5 horas de grabación). Contar mediciones evita que las pausas nocturnas recorten la etapa de degradación.
+- **Equivalencia:** 144 mediciones a una cada 10 minutos = 24 horas de grabación. En el set 2 ambas reglas coinciden.
+- **Reporte:** "24 horas" se refiere a 24 horas de operación registrada, no de reloj.
+
+## Conteo verificado y exclusión del set 3
 
 | Set | Archivos en la carpeta | Archivos usados | Notas |
 |---|---|---|---|
