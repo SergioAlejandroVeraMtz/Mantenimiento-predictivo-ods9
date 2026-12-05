@@ -52,3 +52,21 @@ Canales del set 1: rodamiento 1 = canales 1 y 2, rodamiento 2 = 3 y 4, rodamient
 | CWRU Bearing Data Center | Real: vibración de rodamientos con fallas inducidas en laboratorio | 🔎 Respaldo, sin verificar | Alternativa real si IMS no funciona. Falta confirmar licencia y condiciones de uso en la fuente oficial. |
 
 > Esta tabla se actualiza si el equipo cambia de dataset. Cualquier dato nuevo debe pasar la revisión de origen real antes de entrar al repo.
+
+## Conteo verificado y corte del set 3 (propuesta, pendiente de confirmación)
+
+| Set | Archivos en la carpeta | Archivos usados | Notas |
+|---|---|---|---|
+| 1 | 2,156 | 2,156 | Coincide con el README. |
+| 2 | 984 | 984 | Coincide con el README. |
+| 3 | 6,324 (carpeta `4th_test/txt`) | **4,448** (hasta 2004.04.04 19:01:57) | La carpeta incluye 1,876 archivos posteriores (del 4 al 18 de abril de 2004) que el README no describe. Se excluyen. |
+
+**Motivo del corte:** el README dice que la falla del rodamiento 3 del set 3 ocurre al final del experimento, que termina el 4 de abril a las 19:01:57. Incluir los archivos posteriores movería esa falla y la etiqueta de 24 horas quedaría mal.
+
+**Momento de falla por rodamiento (último archivo del experimento):**
+- Set 1, rodamiento 3: último archivo del set 1 (falla en pista interna).
+- Set 1, rodamiento 4: último archivo del set 1 (falla en elemento rodante).
+- Set 2, rodamiento 1: 2004.02.19 06:22:39 (falla en pista externa).
+- Set 3, rodamiento 3: 2004.04.04 19:01:57 (falla en pista externa).
+
+Los rodamientos que no fallan no tienen evento de falla en el set, así que se tratan como sanos durante toda la prueba.
