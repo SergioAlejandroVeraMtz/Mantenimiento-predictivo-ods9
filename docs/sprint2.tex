@@ -12,22 +12,47 @@
 \setlength{\parindent}{0pt}
 \renewcommand{\tablename}{Cuadro}
 
-\title{\textbf{Sprint 2: Modelo predictivo}}
+\title{\textbf{Sprint 2: Modelo predictivo (versión actualizada)}}
 \author{Mantenimiento predictivo inteligente \\ Alejandro, Iván Cortés y Luis Angel Arteaga Castillo}
 \date{7 al 11 de diciembre de 2026}
 
 \begin{document}
 \maketitle
 
+\section*{Qué cambió respecto a la versión anterior}
+La versión anterior planteaba el sprint sobre AI4I 2020, un dataset sintético que el equipo descartó. Esta versión usa IMS Bearings (NASA), con datos reales de vibración.
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{3.6cm}XX}
+\toprule
+\textbf{Aspecto} & \textbf{Versión anterior} & \textbf{Versión actual} \\
+\midrule
+Dataset & AI4I 2020 (sintético) & IMS Bearings, NASA (datos reales de vibración) \\
+Entrenamiento y validación & Partición estratificada aleatoria & Partición temporal: entrenamiento con set 1, validación con set 2 \\
+Set 3 & No aplica & Excluido: la tendencia de RMS no coincide con la fecha de falla documentada \\
+Etiqueta de falla & Columna \texttt{Machine failure} & Últimas 144 mediciones de cada rodamiento que falla (24 horas de operación a intervalos de 10 min) \\
+Variables & Temperatura, torque, velocidad, desgaste & Features de vibración por ventana: RMS, desviación, valor pico, factor de cresta y curtosis \\
+Línea base & Recall 0.838, 347 falsas alarmas (AI4I) & Recall 0.986, 303 falsas alarmas, PR-AUC 0.733 (set 2, orientativo) \\
+Meta de recall & $\geq 0.80$ & $\geq 0.80$ (sin cambio) \\
+Meta de falsas alarmas & $\leq 126$ & \textbf{Pendiente de decisión del líder}: el 126 se calculó sobre AI4I y no es comparable con IMS \\
+\bottomrule
+\end{tabularx}
+\caption{Cambios respecto a la versión enviada previamente.}
+\end{table}
+
 \section*{Objetivo del sprint}
 Entrenar y evaluar modelos que detecten fallas con buen recall, y explicar sus predicciones. Cada integrante trabaja en su rama y sin esperar a los demás. Los insumos de este sprint salen del dataset y de la partición que ya quedaron listos en el Sprint 1.
 
 \section*{Reglas de trabajo}
 \begin{itemize}[noitemsep]
-    \item Todos parten del dataset IMS Bearings, con partición temporal, sin esperar a que otro integrante termine.
+    \item Solo datos reales. No se usan datos sintéticos ni simulados en ninguna parte del proyecto, incluidas las pruebas.
+    \item Todos parten de IMS Bearings con partición temporal: entrenamiento con el set 1, validación con el set 2.
+    \item El set 3 queda fuera del análisis.
     \item Cada persona trabaja en su rama y no modifica los archivos de los demás.
-    \item Las métricas se calculan siempre sobre la misma partición de prueba, para que sean comparables.
+    \item Las métricas se calculan siempre sobre la misma partición de validación, para que sean comparables.
     \item El modelo final se elige por recall en la clase de falla, con F1 y PR-AUC como respaldo.
+    \item Toda métrica se reporta con la advertencia de que el set 2 tiene una sola falla.
 \end{itemize}
 
 \section*{Alejandro: modelo predictivo}
@@ -39,17 +64,17 @@ Rama sugerida: \texttt{feature/modelos-alejandro}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
-A1 & Entrenar Random Forest con las variables originales del dataset. & Modelo y métricas \\
-A2 & Entrenar XGBoost o LightGBM con las variables originales. & Modelo y métricas \\
-A3 & Comparar pesos de clase contra SMOTE dentro de la validación cruzada estratificada. & Tabla comparativa \\
-A4 & Ajustar hiperparámetros del mejor modelo con validación cruzada. & Mejores parámetros registrados \\
-A5 & Elegir el modelo final y reportar matriz de confusión, recall, F1 y PR-AUC. & \texttt{notebooks/03\_modelos.ipynb} \\
+A1 & Entrenar Random Forest con las features de \texttt{src/features.py} sobre el set 1. & Modelo y métricas \\
+A2 & Entrenar XGBoost o LightGBM con las mismas features. & Modelo y métricas \\
+A3 & Comparar pesos de clase contra SMOTE dentro de la validación cruzada temporal del set 1. & Tabla comparativa \\
+A4 & Ajustar hiperparámetros del mejor modelo con validación cruzada temporal. & Mejores parámetros registrados \\
+A5 & Elegir el modelo final y reportar matriz de confusión, recall, F1 y PR-AUC sobre el set 2. & \texttt{notebooks/03\_modelos\_ims.py} \\
 \bottomrule
 \end{tabularx}
 \caption{Tareas de Alejandro.}
 \end{table}
 
-\section*{Iván Cortés: ingeniería de variables}
+\section*{Iván Cortés: ingeniería de variables y EDA}
 Rama sugerida: \texttt{feature/features-ivan}
 
 \begin{table}[h]
@@ -58,10 +83,10 @@ Rama sugerida: \texttt{feature/features-ivan}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
-I1 & Crear diferencia entre temperatura del proceso y del aire. & Variable nueva documentada \\
-I2 & Crear indicadores de carga: torque por velocidad de rotación. & Variable nueva documentada \\
-I3 & Crear indicador de desgaste de herramienta por rangos. & Variable nueva documentada \\
-I4 & Probar las variables nuevas con regresión logística y comparar contra la línea base del Sprint 1. & Tabla de métricas \\
+I1 & Cerrar el EDA de IMS con \texttt{notebooks/01\_eda\_ims.py} (rama \texttt{feature/eda-ims-ivan}, pendiente de revisión) y documentar sus hallazgos. & Sección del EDA en el README \\
+I2 & Decidir qué hacer con el transitorio al inicio del rodamiento 4 del set 1 (dejarlo, recortarlo o documentarlo), con justificación. & Decisión documentada \\
+I3 & Crear variables nuevas de vibración (por ejemplo, pendiente de RMS) y documentar cuáles aportan. & Variables documentadas en \texttt{src/features.py} \\
+I4 & Probar las variables nuevas con regresión logística y comparar contra la línea base. & Tabla de métricas \\
 I5 & Documentar qué variables aportan y cuáles no, con justificación. & Sección en \texttt{notebooks/04\_features.ipynb} \\
 \bottomrule
 \end{tabularx}
@@ -69,7 +94,7 @@ I5 & Documentar qué variables aportan y cuáles no, con justificación. & Secci
 \end{table}
 
 \section*{Luis Angel Arteaga Castillo: explicabilidad y casos de prueba}
-Rama sugerida: \texttt{feature/explicabilidad-integrante3}
+Rama sugerida: \texttt{feature/explicabilidad-luis}
 
 \begin{table}[h]
 \centering
@@ -77,7 +102,7 @@ Rama sugerida: \texttt{feature/explicabilidad-integrante3}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
-C1 & Seleccionar de 20 a 30 filas del dataset con distintos niveles de riesgo. & Archivo en \texttt{data/casos\_prueba/} \\
+C1 & Seleccionar de 20 a 30 casos del set 2 con distintos niveles de riesgo. & Archivo en \texttt{data/casos\_prueba/} \\
 C2 & Escribir la respuesta esperada de cada caso: nivel de riesgo y variables clave. & Casos documentados \\
 C3 & Crear el script que valida que la salida del asistente sea JSON válido con los campos requeridos. & \texttt{src/validar\_salida.py} \\
 C4 & Preparar la función de SHAP sobre un modelo de árbol, reutilizable por el resto del equipo. & \texttt{src/explicabilidad.py} \\
@@ -87,7 +112,7 @@ C5 & Documentar cómo leer las gráficas de SHAP para una persona de planta. & S
 \caption{Tareas de Luis Angel.}
 \end{table}
 
-Las tareas C1 a C3 no dependen de ningún modelo, así que pueden empezar el lunes. La tarea C4 se prueba con el modelo de Alejandro cuando esté disponible, o con uno propio mientras tanto.
+Las tareas C1 a C3 no dependen de ningún modelo, así que pueden empezar el lunes. La tarea C4 se prueba con el modelo de Alejandro cuando esté disponible.
 
 \section*{Calendario}
 \begin{table}[h]
@@ -107,11 +132,11 @@ Viernes 11 dic & Revisión (30 min) con resultados. Retrospectiva (15 min). Se a
 
 \section*{Criterios de aceptación}
 \begin{itemize}[noitemsep]
-    \item Modelo final con recall en la clase de falla $\geq 0.80$ (la línea base ya lo cumple: 0.838).
-    \item Falsas alarmas $\leq 126$ en la partición de prueba, frente a 347 de la línea base (precision $\geq 0.30$).
-    \item Matriz de confusión, recall, F1 y PR-AUC reportados sobre la misma partición de prueba.
+    \item Modelo final con recall en la clase de falla $\geq 0.80$ en el set 2 (la línea base ya lo cumple: 0.986).
+    \item Falsas alarmas en el set 2: meta \textbf{pendiente de confirmar por el líder}. Línea base actual: 303.
+    \item Matriz de confusión, recall, precisión, F1 y PR-AUC reportados sobre el set 2, con la advertencia de una sola falla.
     \item Explicación SHAP del modelo final y casos de prueba listos para el Sprint 3.
-    \item Los notebooks corren de principio a fin desde un entorno limpio.
+    \item Los notebooks corren de principio a fin desde un entorno limpio, con datos reales.
 \end{itemize}
 
 \section*{Git: subir el trabajo}
