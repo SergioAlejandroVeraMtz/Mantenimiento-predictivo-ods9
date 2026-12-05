@@ -81,9 +81,17 @@ print()
 print(classification_report(y_test, y_pred, digits=3))
 
 # %% [markdown]
-# ## 4. Conclusión para la propuesta de meta (A7)
+# ## 4. Conclusión y meta para el Sprint 2 (A7)
 #
-# Escribe aquí:
-# - El recall de la línea base.
-# - La meta de recall que propones para el Sprint 2, con el argumento.
-# - Cuántas falsas alarmas genera (falsos positivos) con ese recall.
+# **Línea base (regresión logística):**
+# - Recall de falla: 0.838. Detecta 57 de las 68 fallas del conjunto de prueba.
+# - Precision de falla: 0.141. Genera 347 falsas alarmas.
+# - PR-AUC: 0.403, unas 12 veces mejor que el azar (la proporción de fallas es 0.034).
+#
+# **Meta propuesta para el Sprint 2:**
+# - Recall de falla >= 0.80 (se mantiene).
+# - Falsas alarmas <= 126 (equivale a precision >= 0.30 con recall 0.80), es decir,
+#   reducirlas más de la mitad frente a la línea base.
+#
+# Conclusión: la línea base ya cumple la meta de recall, por lo que el Sprint 2
+# se enfoca en reducir falsas alarmas sin perder detección.
