@@ -110,5 +110,24 @@ print(tabla.round(3).to_string(index=False))
 # %% [markdown]
 # ## 4. Resultados de A3
 #
-# Completar después de ejecutar: qué método y umbral cumplen recall >= 0.80 con menos
-# falsas alarmas, y qué tan estable es el resultado entre los dos pliegues.
+# Promedio de los dos pliegues (rodamientos 3 y 4), set 1:
+
+# | Método       | Umbral | Recall | F1    | PR-AUC | Falsas alarmas |
+# |--------------|--------|--------|-------|--------|----------------|
+# | pesos_clase  | 0.3    | 0.424  | 0.311 | 0.235  | 160.5          |
+# | pesos_clase  | 0.5    | 0.420  | 0.309 | 0.235  | 158.0          |
+# | pesos_clase  | 0.7    | 0.420  | 0.315 | 0.235  | 152.5          |
+# | smote        | 0.3    | 0.288  | 0.269 | 0.258  | 134.5          |
+# | smote        | 0.5    | 0.222  | 0.226 | 0.258  | 133.0          |
+# | smote        | 0.7    | 0.205  | 0.214 | 0.258  | 130.5          |
+#
+# Lectura:
+# - Pesos de clase conservan más recall. SMOTE baja falsas alarmas pero pierde
+#   casi la mitad de las fallas detectadas.
+# - Subir el umbral a 0.7 con pesos de clase baja las falsas alarmas de 158 a 152.5
+#   sin perder recall en promedio. El efecto es pequeño.
+# - Ninguna opción cumple recall >= 0.80 dentro del set 1. Es un hallazgo a discutir:
+#   la meta de recall puede estar fuera de alcance con estas features.
+#
+# Decisión propuesta para A5: pesos de clase con umbral 0.5 (o 0.7 si el set 2 lo
+# confirma). El umbral final no se reajusta con el set 2.
