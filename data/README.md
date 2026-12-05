@@ -2,43 +2,35 @@
 
 Los datos crudos no se versionan. Descárgalos y colócalos en `data/raw/`.
 
-## Dataset principal: AI4I 2020 Predictive Maintenance
+## Dataset principal: IMS Bearings (NASA)
 
-- **Fuente:** UCI Machine Learning Repository (ID: 601), también disponible en Kaggle.
-- **Autor y origen:** Conjunto de datos sintético creado por Stephan Matzka (HTW Berlin, 2020) que modela el comportamiento operativo y los modos de falla de una fresadora industrial (10,000 instancias y 14 columnas).
-- **Licencia:** Creative Commons Attribution 4.0 International (**CC BY 4.0**), que permite compartir y adaptar el material citando la fuente original.
-- **Contenido:** Variables de operación de equipos industriales (temperatura del aire y del proceso, velocidad de rotación, torque, desgaste de herramienta) y la variable objetivo de falla junto con sus modos específicos.
-- **Ubicación esperada:** `data/raw/ai4i2020.csv`
+- **Fuente:** NASA Prognostics Data Repository (PCoE), con datos del Center for Intelligent Maintenance Systems (IMS), University of Cincinnati. Página: https://catalog.data.gov/dataset/ims-bearings
+- **Origen:** mediciones **reales** de experimentos de laboratorio. Cuatro rodamientos corren hasta la falla, y se registra su vibración durante todo el proceso.
+- **Licencia:** obras del gobierno de EE. UU. (dominio público, según el catálogo de datos.gov).
+- **Contenido:** archivos de vibración tomados cada 10 minutos, con nombre según la fecha y hora de la medición. Cada archivo es una muestra de la señal de vibración de los rodamientos.
+- **Ubicación esperada:** `data/raw/IMS/`
 
-### Diccionario de variables
+> ⚠️ Los datos de este proyecto son reales. No se permiten datos sintéticos ni simulados en ninguna parte del repo: ni en pruebas, ni en el entrenamiento, ni en las demostraciones.
 
-| Variable | Tipo de dato | Descripción y unidad |
-| :--- | :--- | :--- |
-| `UDI` | Entero (`int64`) | Identificador único secuencial del registro (1 a 10,000). |
-| `Product ID` | Texto (`object`) | Código del producto formado por la letra de calidad (`L`, `M` o `H`) y un número de serie. |
-| `Type` | Categórico (`object`) | Variante de calidad del producto: `L` (baja, ~50%), `M` (media, ~30%) y `H` (alta, ~20%). |
-| `Air temperature [K]` | Decimal (`float64`) | Temperatura del aire ambiente medida en Kelvin (generada alrededor de 300 K). |
-| `Process temperature [K]` | Decimal (`float64`) | Temperatura del proceso medida en Kelvin (generada a partir de la temperatura del aire + 10 K). |
-| `Rotational speed [rpm]` | Entero (`int64`) | Velocidad de rotación del husillo en revoluciones por minuto (calculada a partir de una potencia de 2860 W). |
-| `Torque [Nm]` | Decimal (`float64`) | Par motor (torque) medido en Newton-metro (distribuido normalmente alrededor de 40 Nm). |
-| `Tool wear [min]` | Entero (`int64`) | Desgaste acumulado de la herramienta en minutos (incrementa +2, +3 o +5 min según la calidad `L`, `M` o `H`). |
-| `Machine failure` | Binario (`int64`) | **Variable objetivo principal** (`0` = sin falla, `1` = falla de máquina). Indica si ocurrió al menos uno de los 5 modos de falla. |
-| `TWF` | Binario (`int64`) | *Tool Wear Failure*: falla por desgaste excesivo de la herramienta (`0` o `1`). |
-| `HDF` | Binario (`int64`) | *Heat Dissipation Failure*: falla por disipación de calor insuficiente (`0` o `1`). |
-| `PWF` | Binario (`int64`) | *Power Failure*: falla por potencia fuera de rango (`0` o `1`). |
-| `OSF` | Binario (`int64`) | *Overstrain Failure*: falla por sobreesfuerzo mecánico (`0` o `1`). |
-| `RNF` | Binario (`int64`) | *Random Failures*: fallas aleatorias independientes de los parámetros operativos (`0` o `1`). |
+## Cómo descargar
 
-> **Nota metodológica:** Las columnas `TWF`, `HDF`, `PWF`, `OSF` y `RNF` representan los modos específicos que componen a `Machine failure`. No deben incluirse como variables predictoras al entrenar el modelo para evitar fuga de datos (*data leakage*).
+1. Descarga `IMS.zip` desde la página del catálogo anterior.
+2. Descomprímelo dentro de `data/raw/`:
 
-## Dataset opcional: NASA C-MAPSS
+```bash
+mkdir -p data/raw
+unzip ~/Downloads/IMS.zip -d data/raw/
+ls data/raw/IMS
+```
 
-- **Fuente:** NASA Prognostics Data Repository.
-- **Uso:** validación de pronóstico de vida útil restante.
-- **Ubicación esperada:** `data/raw/CMAPSS/`
+## Verificar antes de usarlo
+
+Revisa el README que viene dentro del zip y confirma:
+- La frecuencia de muestreo y la cantidad de puntos por archivo.
+- Cuántos canales tiene cada conjunto de prueba (los sets no tienen la misma cantidad de sensores).
+- Cuándo ocurre la falla de cada rodamiento. **Esta información no viene en los archivos**, así que hay que documentarla en el reporte a partir de la fuente oficial.
 
 ## Reglas de uso
 
-- Solo datos públicos o anonimizados.
-- No subir datos de empresas ni de personas.
-- Documentar licencia y limitaciones de cada dataset en el reporte final.
+- Documentar la licencia y las limitaciones del dataset en el reporte final.
+- Partir los datos por **tiempo** (entrenamiento con lo más antiguo, prueba con lo más reciente), nunca al azar, para no mezclar el pasado con el futuro.

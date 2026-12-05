@@ -41,7 +41,7 @@ El sistema tiene dos capas:
 
 ```mermaid
 flowchart LR
-    A[Datos de operación<br/>temperatura, torque, desgaste...] --> B[Modelo ML<br/>XGBoost / Random Forest]
+    A[Señales de vibración<br/>features por ventana de tiempo] --> B[Modelo ML<br/>XGBoost / Random Forest]
     B --> C{¿Riesgo de falla?}
     C -->|Sí| D[SHAP: variables clave]
     D --> E[Asistente LLM<br/>prompt estructurado]
@@ -57,8 +57,7 @@ flowchart LR
 
 | Dataset | Fuente | Uso |
 |---------|--------|-----|
-| AI4I 2020 Predictive Maintenance | UCI / Kaggle | Dataset principal de clasificación |
-| NASA C-MAPSS | NASA Prognostics Data Repository | Validación y pronóstico de vida útil (opcional) |
+| IMS Bearings | NASA Prognostics Data Repository | Dataset principal: vibración real de rodamientos hasta la falla |
 
 Los datos crudos no se suben al repositorio. Ver [`data/README.md`](data/README.md) para descargarlos y ubicarlos.
 
@@ -159,8 +158,7 @@ Proyecto desarrollado en el marco del **Samsung Innovation Campus**.
 ## 📚 Referencias
 
 - Naciones Unidas. [Objetivo 9: Industria, innovación e infraestructura](https://sdgs.un.org/goals/goal9)
-- Matzka, S. *AI4I 2020 Predictive Maintenance Dataset*. UCI Machine Learning Repository.
-- Saxena, A., y Goebel, K. *C-MAPSS Turbofan Engine Degradation Simulation Data Set*. NASA.
+- Lee, J., Qiu, H., Yu, G., Lin, J., y Rexnord Technical Services. *IMS Bearings Data Set*. NASA Prognostics Data Repository, IMS Center, University of Cincinnati.
 
 ---
 
