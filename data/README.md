@@ -70,3 +70,11 @@ Canales del set 1: rodamiento 1 = canales 1 y 2, rodamiento 2 = 3 y 4, rodamient
 - Set 3, rodamiento 3: 2004.04.04 19:01:57 (falla en pista externa).
 
 Los rodamientos que no fallan no tienen evento de falla en el set, así que se tratan como sanos durante toda la prueba.
+
+## Decisión sobre el set 3 (excluido)
+
+- **Decisión:** el set 3 queda fuera de entrenamiento y validación por ahora. Entrenamiento: set 1. Validación: set 2.
+- **Motivo:** la tendencia de RMS del rodamiento 3 (canal 3) se mantiene plana hasta mediados de abril de 2004 y sube de forma clara a partir del 15 de abril, no alrededor del 4 de abril que indica el README. Con el corte del README, la etiqueta de 24 horas quedaría asignada a días sanos. Con el final de los archivos, quedaría en un punto que el README no documenta. Ninguna de las dos fechas es defendible sin más información.
+- **Dato adicional:** el último archivo del set 3 (2004.04.18 02:42:55) tiene un RMS cercano a cero, por lo que no es confiable como medición.
+- **Condición para reincorporarlo:** justificar la fecha de falla con la fuente oficial del dataset antes de usarlo.
+- **Pendiente general:** revisar la tendencia de RMS de los sets 1 y 2 con el mismo método, antes de entrenar. Así confirmamos que las fechas del README coinciden con la señal.
