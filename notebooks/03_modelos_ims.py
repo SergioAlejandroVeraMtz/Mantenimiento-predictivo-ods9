@@ -83,4 +83,11 @@ print(classification_report(y_val, y_pred, digits=3))
 # F1 0.482, PR-AUC 0.733, 303 falsas alarmas.
 # Meta de Sprint 2: recall >= 0.80 y falsas alarmas <= 150.
 #
-# Resultados de esta corrida: completar después de ejecutar.
+# Resultados de A1 (Random Forest, parámetros por defecto, set 2 como validación):
+- Recall de falla: 0.312 (45 de 144 mediciones detectadas, 99 perdidas).
+- Precisión de falla: 0.938. Falsas alarmas: 3 sobre 3,792 mediciones sanas.
+- F1 de falla: 0.469. PR-AUC: 0.629, frente a 0.733 de la línea base.
+
+Lectura: el modelo es muy conservador. Casi no genera falsas alarmas, pero no
+cumple la meta de recall >= 0.80. El ajuste del umbral (A3) se hace solo con
+validación temporal dentro del set 1, nunca mirando el set 2.
