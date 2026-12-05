@@ -47,6 +47,10 @@ for rodamiento in df["rodamiento"].unique():
     es_val = df["rodamiento"] == rodamiento
     tr, va = df[~es_val], df[es_val]
 
+    # Solo se valida en rodamientos con falla: en el set 1, los rodamientos 1 y 2 no fallan.
+    if va["y"].sum() == 0:
+        continue
+
     pesos = (tr["y"] == 0).sum() / (tr["y"] == 1).sum()
     modelo = XGBClassifier(
         n_estimators=300,
