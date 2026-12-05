@@ -26,7 +26,7 @@ Este proyecto se alinea con las metas del **ODS 9** de la ONU:
 
 ## ❓ Pregunta de investigación
 
-> ¿Qué tan bien puede un modelo de Machine Learning anticipar fallas en equipos industriales a partir de sus variables de operación, y cuánto puede reducir las falsas alarmas frente a una regresión logística como línea base?
+> ¿Qué tan bien puede un modelo de Machine Learning anticipar fallas en equipos industriales a partir de señales de vibración, y cuánto puede reducir las falsas alarmas frente a una regresión logística como línea base?
 
 **Meta del ODS 9 que atiende:** principalmente la **meta 9.1** (infraestructura fiable y resiliente), con apoyo en la **meta 9.4** (industrias más eficientes), al reducir paros no planeados y el uso innecesario de recursos en revisiones.
 
@@ -36,7 +36,7 @@ Este proyecto se alinea con las metas del **ODS 9** de la ONU:
 
 El sistema tiene dos capas:
 
-1. **Modelo predictivo (ML):** clasifica el estado de un equipo (falla / no falla) a partir de sus variables de operación.
+1. **Modelo predictivo (ML):** clasifica el estado de un equipo (falla / no falla) a partir de señales de vibración.
 2. **Asistente LLM (prompt engineering):** convierte la predicción y las variables más influyentes en un diagnóstico en lenguaje natural y una lista de revisiones sugeridas.
 
 ```mermaid
