@@ -132,7 +132,7 @@ Viernes 11 dic & Revisión (30 min) con resultados. Retrospectiva (15 min). Se a
 
 \section*{Criterios de aceptación}
 \begin{itemize}[noitemsep]
-    \item Modelo final con recall en la clase de falla $\geq 0.80$ en el set 2: \textbf{no cumple} (0.424). Pendiente de decisión del equipo.
+    \item Modelo final con recall en la clase de falla $\geq 0.80$ en el set 2: \textbf{no cumple} (0.424). Según el profesor, no es prioritario cumplirla.
     \item Falsas alarmas en el set 2 $\leq 150$ (la mitad de la línea base de 303): cumple, con 18.
     \item Matriz de confusión, recall, precisión, F1 y PR-AUC reportados sobre el set 2, con la advertencia de una sola falla.
     \item Explicación SHAP del modelo final y casos de prueba listos para el Sprint 3.
@@ -159,7 +159,7 @@ PR-AUC & 0.648 & -- & 0.733 \\
 
 El modelo reduce las falsas alarmas de 303 a 18, pero detecta 61 de las 144 mediciones de falla del set 2. Esa es la principal limitación del sprint. El set 2 tiene una sola falla, así que estos resultados son orientativos.
 
-\textbf{Pendiente de decisión del equipo:} si la meta de recall $\geq 0.80$ se mantiene o se ajusta con justificación. Cualquier cambio de umbral debe elegirse dentro del set 1, sin volver a mirar el set 2.
+\textbf{Indicación del profesor:} alcanzar una precisión muy alta es difícil en este proyecto, así que no es prioritario cumplir la meta de recall $\geq 0.80$. El proyecto se evalúa por sus resultados y su proceso. Cualquier cambio de umbral debe elegirse dentro del set 1, sin volver a mirar el set 2.
 
 \section*{Git: subir el trabajo}
 \begin{enumerate}[noitemsep]
