@@ -1,93 +1,102 @@
 # %% [markdown]
-# # 03 · Modelos predictivos con IMS Bearings (Sprint 2, A1)
+# # 03 · Evaluación final sobre el set 2 (Sprint 2, A5)
 #
-# - Entrenamiento: set 1. Validación: set 2 (partición temporal, sin mezclar sets).
-# - Etiqueta: últimas 144 mediciones de cada rodamiento que falla (ver data/README.md).
-# - Modelo A1: Random Forest con las features de src/ims.py (vibración).
-# - Hiperparámetros por defecto en esta primera corrida. El ajuste (A4) usará
-#   validación cruzada temporal dentro del set 1, no el set 2.
+# - Entrenamiento: set 1 completo (rodamientos 3 y 4 tienen falla).
+# - Evaluación: set 2. Es la única vez que se usa para medir el modelo final.
+# - Modelo: XGBoost con pesos de clase y los parámetros de A4
+#   (max_depth=6, learning_rate=0.10, n_estimators=100).
+# - Umbral: 0.5, fijado antes de ver el set 2. No se reajusta con este resultado.
+#
+# Advertencia: el set 2 tiene una sola falla (un rodamiento, 144 mediciones consecutivas).
+# Estas métricas son indicativas y no concluyentes.
 #
 # Ejecutar desde la raíz del repo: python notebooks/03_modelos_ims.py
 
 # %%
 import sys
+import warnings
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.append(str(RAIZ / "src"))
+warnings.filterwarnings("ignore", category=UserWarning)
 
 import pandas as pd
-from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import (
     average_precision_score,
     classification_report,
     confusion_matrix,
     f1_score,
+    precision_score,
     recall_score,
 )
+from xgboost import XGBClassifier
 
-from ims import particion_temporal
+from ims import cargar
 
-# %% [markdown]
-# ## 1. Cargar la partición temporal
-
-# %%
-X_train, y_train, X_val, y_val = particion_temporal()
-
-print("Entrenamiento:", len(X_train), "filas | fallas:", int(y_train.sum()))
-print("Validación:   ", len(X_val), "filas | fallas:", int(y_val.sum()))
-print("Features:", list(X_train.columns))
+UMBRAL = 0.5
+PARAMETROS = {"max_depth": 6, "learning_rate": 0.10, "n_estimators": 100}
 
 # %% [markdown]
-# ## 2. Random Forest (A1)
-#
-# `class_weight="balanced"` compensa que las fallas son pocas, igual que en la línea base.
+# ## 1. Entrenar con el set 1 completo
 
 # %%
-modelo = RandomForestClassifier(
-    n_estimators=300,
-    class_weight="balanced",
+set1 = cargar("set1")
+set2 = cargar("set2")
+columnas_features = [c for c in set1.columns if c not in {"tiempo", "rodamiento", "rms_total", "set", "y"}]
+
+pesos = (set1["y"] == 0).sum() / (set1["y"] == 1).sum()
+modelo = XGBClassifier(
+    scale_pos_weight=pesos,
+    eval_metric="logloss",
     random_state=42,
-    n_jobs=-1,
+    **PARAMETROS,
 )
-modelo.fit(X_train, y_train)
+modelo.fit(set1[columnas_features], set1["y"])
+
+print("Entrenamiento (set 1):", len(set1), "filas | fallas:", int(set1["y"].sum()))
+print("Validación final (set 2):", len(set2), "filas | fallas:", int(set2["y"].sum()))
 
 # %% [markdown]
-# ## 3. Métricas sobre el set 2
-#
-# Advertencia: el set 2 tiene una sola falla (un rodamiento). Estas métricas son
-# indicativas, no concluyentes.
+# ## 2. Métricas sobre el set 2 con el umbral fijado
 
 # %%
-y_pred = modelo.predict(X_val)
-y_prob = modelo.predict_proba(X_val)[:, 1]
+prob = modelo.predict_proba(set2[columnas_features])[:, 1]
+pred = (prob >= UMBRAL).astype(int)
+y = set2["y"]
 
 resultados = {
-    "recall_falla": recall_score(y_val, y_pred),
-    "f1_falla": f1_score(y_val, y_pred),
-    "pr_auc": average_precision_score(y_val, y_prob),
+    "recall_falla": recall_score(y, pred),
+    "precision_falla": precision_score(y, pred),
+    "f1_falla": f1_score(y, pred),
+    "pr_auc": average_precision_score(y, prob),
 }
 print(pd.Series(resultados).round(4))
 
 # %%
-matriz = confusion_matrix(y_val, y_pred)
+matriz = confusion_matrix(y, pred)
 print(matriz)
 print("Falsas alarmas:", int(matriz[0, 1]))
 print()
-print(classification_report(y_val, y_pred, digits=3))
+print(classification_report(y, pred, digits=3))
 
 # %% [markdown]
-# ## 4. Comparación con la línea base
+# ## 3. Resultados de A5
 #
-# Línea base (regresión logística, Sprint 1): recall 0.986, precisión 0.319,
-# F1 0.482, PR-AUC 0.733, 303 falsas alarmas.
-# Meta de Sprint 2: recall >= 0.80 y falsas alarmas <= 150.
+# Resultados sobre el set 2 (XGBoost, umbral 0.5):
+# - Recall de falla: 0.424 (61 de 144 detectadas, 83 perdidas).
+# - Precisión de falla: 0.772. F1: 0.547. PR-AUC: 0.648.
+# - Matriz de confusión: TN 3774, FP 18, FN 83, TP 61.
+# - Falsas alarmas: 18.
 #
-# Resultados de A1 (Random Forest, parámetros por defecto, set 2 como validación):
-- Recall de falla: 0.312 (45 de 144 mediciones detectadas, 99 perdidas).
-- Precisión de falla: 0.938. Falsas alarmas: 3 sobre 3,792 mediciones sanas.
-- F1 de falla: 0.469. PR-AUC: 0.629, frente a 0.733 de la línea base.
-
-Lectura: el modelo es muy conservador. Casi no genera falsas alarmas, pero no
-cumple la meta de recall >= 0.80. El ajuste del umbral (A3) se hace solo con
-validación temporal dentro del set 1, nunca mirando el set 2.
+# Frente a la línea base (regresión logística: recall 0.986, 303 falsas alarmas):
+# - Reduce las falsas alarmas en más de 90% (303 -> 18).
+# - Pierde recall: detecta 61 fallas de 144, contra 142 de la línea base.
+#
+# Frente a la meta del Sprint 2:
+# - Falsas alarmas <= 150: cumple (18).
+# - Recall >= 0.80: NO cumple (0.424).
+#
+# Advertencia: el set 2 tiene una sola falla. Este resultado es un solo evento, no una
+# estimación confiable. No se reajustó el umbral con el set 2: cualquier cambio de umbral
+# debe elegirse dentro del set 1 para no contaminar la evaluación.
