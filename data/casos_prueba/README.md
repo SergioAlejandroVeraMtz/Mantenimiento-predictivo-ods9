@@ -61,7 +61,7 @@ Sensibilidad del inicio de degradación al umbral (mediciones restantes hasta la
 
 ## Respuestas esperadas (C2)
 
-> **Estado: propuesta pendiente de revisión por el equipo.** Las respuestas salen de una regla sobre los datos, no de un modelo, y todo proviene de una sola falla.
+> **Estado: versión 1, definida por Luis Angel Arteaga Castillo.** Las respuestas salen de una regla sobre los datos, no de un modelo, y todo proviene de una sola falla. Los criterios están documentados abajo por si el equipo quiere ajustarlos.
 
 Cada caso trae `nivel_riesgo_esperado`, `variables_clave_esperadas`, `razones_vs_linea_base` (valor de cada feature dividido entre la línea base de su rodamiento) y `justificacion` de una línea. La regla completa y los umbrales quedan guardados en la sección `regla` del JSON.
 
@@ -80,12 +80,14 @@ Cada caso trae `nivel_riesgo_esperado`, `variables_clave_esperadas`, `razones_vs
 
 **Resultado de la regla:** los 6 casos bajos fáciles no tienen variables clave; en los difíciles bajos aparecen `rms` y `desviacion` (rodamientos 2, 3 y 4) o `valor_pico` (pico aislado del rodamiento 1); en medio y alto casi siempre `rms`, `desviacion` y `valor_pico`, y a veces `curtosis`. `factor_cresta` nunca supera su umbral en estos casos.
 
-### Pendiente de revisión por el equipo
+### Decisiones tomadas
 
-1. **Umbrales por variable:** confirmar el percentil 99 y el tramo de referencia (mediciones 145 a 451).
+1. **Umbrales por variable:** percentil 99 de las razones en el tramo sano de referencia (mediciones 145 a 451 de los cuatro rodamientos).
 2. **Umbral de degradación (1.01):** de él depende dónde empieza el nivel medio. Sensibilidad: 1.01 → 448, 1.02 → 441, 1.05 → 433, 1.10 → 421 mediciones antes de la falla.
-3. **Rodamientos 2, 3 y 4:** se marcan `bajo` porque no fallan en el set 2, aunque su RMS llega a 1.16 a 1.28 veces la línea base al final. Decidir si un técnico los calificaría `bajo` o `medio`.
-4. **rms y desviacion como una sola señal:** confirmar el tratamiento. Con SHAP puede repartirse la importancia entre ambas de forma arbitraria.
+3. **Rodamientos 2, 3 y 4:** se califican `bajo` porque no fallan en el set 2, aunque su RMS llega a 1.16 a 1.28 veces la línea base al final (casos difíciles de nivel bajo).
+4. **rms y desviacion como una sola señal:** cuentan como una dentro del máximo de 3 y se listan las dos. Con SHAP la importancia puede repartirse entre ambas de forma arbitraria.
 5. **Frontera medio/alto:** se define por la etiqueta (últimas 144 mediciones). Los casos `caso_15` y `caso_17` tienen features casi iguales; el nivel cambia por cercanía a la falla, no porque cambie la señal.
 6. **Un solo evento:** los casos medio y alto no son independientes entre sí.
 7. **Alcance de las variables clave:** describen qué se desvía más de la línea base en la medición. No son la causa de la falla ni lo que el modelo usa para decidir (eso se compara con SHAP en C4).
+
+Para cambiar cualquiera de estos criterios, se edita la constante o la función correspondiente en `src/respuestas_esperadas.py` (o `src/casos_prueba.py` para el umbral de degradación) y se vuelve a ejecutar.

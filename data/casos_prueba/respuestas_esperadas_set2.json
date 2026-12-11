@@ -1,7 +1,7 @@
 {
   "descripcion": "Respuestas esperadas de los casos de casos_set2.json (Sprint 2, C2).",
-  "estado": "propuesta pendiente de revisión por el equipo",
-  "advertencia": "El set 2 tiene una sola falla (rodamiento 1). Las respuestas son una propuesta basada en reglas de los datos, no una verdad definitiva.",
+  "estado": "versión 1, definida por Luis Angel Arteaga Castillo",
+  "advertencia": "El set 2 tiene una sola falla (rodamiento 1). Las respuestas salen de reglas basadas en los datos, y los criterios están en 'decisiones_tomadas' por si el equipo quiere ajustarlos.",
   "regla": {
     "linea_base": "mediana de las primeras 144 mediciones de cada rodamiento",
     "razon": "valor de la feature / línea base de su rodamiento",
@@ -61,11 +61,11 @@
       }
     }
   },
-  "pendiente_revision_equipo": [
-    "Umbrales por variable (percentil 99 de la razón contra la línea base, tramo de referencia): rms 1.021, desviacion 1.021, valor_pico 1.35, factor_cresta 1.379, curtosis 1.224. Confirmar el percentil y el tramo de referencia (mediciones 145 a 451).",
-    "Umbral de degradación del RMS suavizado: 1.01 (1 % sobre la línea base). El inicio de degradación depende de él: mediciones restantes según umbral {'1.01': 448, '1.02': 441, '1.05': 433, '1.1': 421}. Confirmar si se acepta y si el nivel medio debe empezar ahí.",
-    "Rodamientos 2, 3 y 4: se marcan 'bajo' porque no fallan en el set 2, aunque en sus últimas 144 mediciones su RMS está entre 1.16 y 1.28 veces su línea base (casos difíciles de nivel bajo). Decidir si un técnico los calificaría 'bajo' o 'medio'.",
-    "rms y desviacion son prácticamente idénticas (la señal tiene media casi cero). Aquí cuentan como una sola señal dentro del máximo de 3 y se listan las dos. Confirmar este tratamiento; con el modelo, SHAP puede repartir la importancia entre ambas de forma arbitraria.",
+  "decisiones_tomadas": [
+    "Umbrales por variable: percentil 99 de la razón contra la línea base en el tramo sano de referencia (mediciones 145 a 451 de los 4 rodamientos). Valores: rms 1.021, desviacion 1.021, valor_pico 1.35, factor_cresta 1.379, curtosis 1.224.",
+    "Umbral de degradación del RMS suavizado: 1.01 (1 % sobre la línea base). De él depende dónde empieza el nivel medio. Mediciones restantes hasta la falla en el inicio de degradación según el umbral: {'1.01': 448, '1.02': 441, '1.05': 433, '1.1': 421}.",
+    "Rodamientos 2, 3 y 4: se califican 'bajo' porque no fallan en el set 2, aunque en sus últimas 144 mediciones su RMS está entre 1.16 y 1.28 veces su línea base (casos difíciles de nivel bajo).",
+    "rms y desviacion son prácticamente idénticas (la señal tiene media casi cero). Cuentan como una sola señal dentro del máximo de 3 y se listan las dos. Con el modelo, SHAP puede repartir la importancia entre ambas de forma arbitraria.",
     "El nivel alto se define por la etiqueta (últimas 144 mediciones). Los casos de la frontera con el nivel medio tienen features casi iguales a los de la ventana de falla: el nivel cambia por cercanía a la falla, no porque cambie la señal.",
     "Todo viene de una sola falla (rodamiento 1 del set 2). Los casos medio y alto no son eventos independientes.",
     "Las 'variables clave esperadas' describen qué se desvía más de la línea base en la medición. No son la causa de la falla ni lo que el modelo usa para decidir; se comparan contra SHAP en C4."

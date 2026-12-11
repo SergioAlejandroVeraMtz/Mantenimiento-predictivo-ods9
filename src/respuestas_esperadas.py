@@ -2,7 +2,7 @@
 
 Regla reproducible, basada solo en los datos reales y sin usar ningún modelo.
 Todos los umbrales salen de los datos y quedan guardados en el JSON de salida para que
-el equipo los revise (sección "pendiente_revision_equipo").
+cualquiera pueda revisarlos o cambiarlos (sección "decisiones_tomadas").
 
 Nivel de riesgo esperado:
 - alto:  rodamiento que falla, dentro de las últimas MEDICIONES_ETIQUETA mediciones.
@@ -17,8 +17,9 @@ y se conservan como máximo MAX_VARIABLES señales distintas. rms y desviacion s
 idénticas (la señal tiene media cercana a cero), así que cuentan como una sola señal y se
 listan las dos. Si ninguna supera su umbral, la lista queda vacía.
 
-Advertencia: el set 2 tiene una sola falla (rodamiento 1). Estas respuestas esperadas
-son una propuesta para revisión del equipo, no una verdad definitiva.
+Advertencia: el set 2 tiene una sola falla (rodamiento 1). Estas respuestas esperadas son la
+versión 1, definida por Luis Angel Arteaga Castillo; los criterios están documentados y
+pueden ajustarse si el equipo lo pide.
 
 Ejecutar desde la raíz del repo (después de src/casos_prueba.py):
     python src/respuestas_esperadas.py
@@ -100,21 +101,20 @@ def justificar(caso, nivel, razones, variables, ctx):
     return f"{estado}; {rms}{detalle}."
 
 
-def pendientes(umbrales, ctx, sensibilidad):
-    """Puntos que el equipo debe revisar antes de usar estas respuestas en el Sprint 3."""
+def decisiones(umbrales, ctx, sensibilidad):
+    """Decisiones de criterio que se tomaron en esta versión, para que el equipo las conozca."""
     return [
-        "Umbrales por variable (percentil 99 de la razón contra la línea base, tramo de referencia): "
-        + ", ".join(f"{c} {u}" for c, u in umbrales.items())
-        + ". Confirmar el percentil y el tramo de referencia (mediciones 145 a 451).",
-        f"Umbral de degradación del RMS suavizado: {ctx['umbral_degradacion']} (1 % sobre la línea base). "
-        f"El inicio de degradación depende de él: mediciones restantes según umbral {sensibilidad}. "
-        "Confirmar si se acepta y si el nivel medio debe empezar ahí.",
-        "Rodamientos 2, 3 y 4: se marcan 'bajo' porque no fallan en el set 2, aunque en sus últimas 144 mediciones "
-        "su RMS está entre 1.16 y 1.28 veces su línea base (casos difíciles de nivel bajo). Decidir si un técnico "
-        "los calificaría 'bajo' o 'medio'.",
-        "rms y desviacion son prácticamente idénticas (la señal tiene media casi cero). Aquí cuentan como una sola "
-        "señal dentro del máximo de 3 y se listan las dos. Confirmar este tratamiento; con el modelo, SHAP puede "
-        "repartir la importancia entre ambas de forma arbitraria.",
+        "Umbrales por variable: percentil 99 de la razón contra la línea base en el tramo sano de referencia "
+        "(mediciones 145 a 451 de los 4 rodamientos). Valores: "
+        + ", ".join(f"{c} {u}" for c, u in umbrales.items()) + ".",
+        f"Umbral de degradación del RMS suavizado: {ctx['umbral_degradacion']} (1 % sobre la línea base). De él depende "
+        f"dónde empieza el nivel medio. Mediciones restantes hasta la falla en el inicio de degradación según el umbral: "
+        f"{sensibilidad}.",
+        "Rodamientos 2, 3 y 4: se califican 'bajo' porque no fallan en el set 2, aunque en sus últimas 144 mediciones "
+        "su RMS está entre 1.16 y 1.28 veces su línea base (casos difíciles de nivel bajo).",
+        "rms y desviacion son prácticamente idénticas (la señal tiene media casi cero). Cuentan como una sola "
+        "señal dentro del máximo de 3 y se listan las dos. Con el modelo, SHAP puede repartir la importancia "
+        "entre ambas de forma arbitraria.",
         "El nivel alto se define por la etiqueta (últimas 144 mediciones). Los casos de la frontera con el nivel "
         "medio tienen features casi iguales a los de la ventana de falla: el nivel cambia por cercanía a la falla, "
         "no porque cambie la señal.",
@@ -151,8 +151,8 @@ def construir():
 
     return {
         "descripcion": "Respuestas esperadas de los casos de casos_set2.json (Sprint 2, C2).",
-        "estado": "propuesta pendiente de revisión por el equipo",
-        "advertencia": "El set 2 tiene una sola falla (rodamiento 1). Las respuestas son una propuesta basada en reglas de los datos, no una verdad definitiva.",
+        "estado": "versión 1, definida por Luis Angel Arteaga Castillo",
+        "advertencia": "El set 2 tiene una sola falla (rodamiento 1). Las respuestas salen de reglas basadas en los datos, y los criterios están en 'decisiones_tomadas' por si el equipo quiere ajustarlos.",
         "regla": {
             "linea_base": "mediana de las primeras 144 mediciones de cada rodamiento",
             "razon": "valor de la feature / línea base de su rodamiento",
@@ -169,7 +169,7 @@ def construir():
                 str(r): {c: round(float(s["base"][c]), 6) for c in COLUMNAS} for r, s in sorted(series.items())
             },
         },
-        "pendiente_revision_equipo": pendientes(umbrales, ctx, sensibilidad),
+        "decisiones_tomadas": decisiones(umbrales, ctx, sensibilidad),
         "respuestas": respuestas,
     }
 
