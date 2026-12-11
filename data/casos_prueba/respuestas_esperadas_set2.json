@@ -1,0 +1,457 @@
+{
+  "descripcion": "Respuestas esperadas de los casos de casos_set2.json (Sprint 2, C2).",
+  "estado": "propuesta pendiente de revisión por el equipo",
+  "advertencia": "El set 2 tiene una sola falla (rodamiento 1). Las respuestas son una propuesta basada en reglas de los datos, no una verdad definitiva.",
+  "regla": {
+    "linea_base": "mediana de las primeras 144 mediciones de cada rodamiento",
+    "razon": "valor de la feature / línea base de su rodamiento",
+    "nivel_alto": "rodamiento que falla, dentro de las últimas 144 mediciones",
+    "nivel_medio": "rodamiento que falla, desde el inicio de degradación (índice 535) hasta antes de las últimas 144",
+    "nivel_bajo": "rodamientos que no fallan y tramo sano del que falla",
+    "variables_clave": "features con razón sobre su umbral, ordenadas por razón/umbral, máximo 3 señales distintas",
+    "grupos_equivalentes": [
+      [
+        "rms",
+        "desviacion"
+      ]
+    ],
+    "percentil_umbral_variables": 0.99,
+    "umbrales_variables": {
+      "rms": 1.021,
+      "desviacion": 1.021,
+      "valor_pico": 1.35,
+      "factor_cresta": 1.379,
+      "curtosis": 1.224
+    },
+    "umbral_degradacion": 1.01,
+    "sensibilidad_inicio_degradacion": {
+      "1.01": 448,
+      "1.02": 441,
+      "1.05": 433,
+      "1.1": 421
+    },
+    "linea_base_por_rodamiento": {
+      "1": {
+        "rms": 0.077426,
+        "desviacion": 0.077397,
+        "valor_pico": 0.4015,
+        "factor_cresta": 5.175733,
+        "curtosis": 3.446562
+      },
+      "2": {
+        "rms": 0.095328,
+        "desviacion": 0.095318,
+        "valor_pico": 0.471,
+        "factor_cresta": 4.944369,
+        "curtosis": 3.195103
+      },
+      "3": {
+        "rms": 0.104461,
+        "desviacion": 0.104454,
+        "valor_pico": 0.762,
+        "factor_cresta": 7.293201,
+        "curtosis": 4.40029
+      },
+      "4": {
+        "rms": 0.055546,
+        "desviacion": 0.055471,
+        "valor_pico": 0.254,
+        "factor_cresta": 4.562586,
+        "curtosis": 3.136346
+      }
+    }
+  },
+  "pendiente_revision_equipo": [
+    "Umbrales por variable (percentil 99 de la razón contra la línea base, tramo de referencia): rms 1.021, desviacion 1.021, valor_pico 1.35, factor_cresta 1.379, curtosis 1.224. Confirmar el percentil y el tramo de referencia (mediciones 145 a 451).",
+    "Umbral de degradación del RMS suavizado: 1.01 (1 % sobre la línea base). El inicio de degradación depende de él: mediciones restantes según umbral {'1.01': 448, '1.02': 441, '1.05': 433, '1.1': 421}. Confirmar si se acepta y si el nivel medio debe empezar ahí.",
+    "Rodamientos 2, 3 y 4: se marcan 'bajo' porque no fallan en el set 2, aunque en sus últimas 144 mediciones su RMS está entre 1.16 y 1.28 veces su línea base (casos difíciles de nivel bajo). Decidir si un técnico los calificaría 'bajo' o 'medio'.",
+    "rms y desviacion son prácticamente idénticas (la señal tiene media casi cero). Aquí cuentan como una sola señal dentro del máximo de 3 y se listan las dos. Confirmar este tratamiento; con el modelo, SHAP puede repartir la importancia entre ambas de forma arbitraria.",
+    "El nivel alto se define por la etiqueta (últimas 144 mediciones). Los casos de la frontera con el nivel medio tienen features casi iguales a los de la ventana de falla: el nivel cambia por cercanía a la falla, no porque cambie la señal.",
+    "Todo viene de una sola falla (rodamiento 1 del set 2). Los casos medio y alto no son eventos independientes.",
+    "Las 'variables clave esperadas' describen qué se desvía más de la línea base en la medición. No son la causa de la falla ni lo que el modelo usa para decidir; se comparan contra SHAP en C4."
+  ],
+  "respuestas": [
+    {
+      "id": "caso_01",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [],
+      "razones_vs_linea_base": {
+        "rms": 0.991,
+        "desviacion": 0.991,
+        "valor_pico": 1.283,
+        "factor_cresta": 1.297,
+        "curtosis": 1.002
+      },
+      "justificacion": "Rodamiento 1 en tramo sano, antes del inicio de degradación (faltan 774); RMS 0.99 veces su línea base; ninguna variable supera su umbral."
+    },
+    {
+      "id": "caso_02",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [],
+      "razones_vs_linea_base": {
+        "rms": 1.011,
+        "desviacion": 1.011,
+        "valor_pico": 0.949,
+        "factor_cresta": 0.941,
+        "curtosis": 0.964
+      },
+      "justificacion": "Rodamiento 1 en tramo sano, antes del inicio de degradación (faltan 644); RMS 1.01 veces su línea base; ninguna variable supera su umbral."
+    },
+    {
+      "id": "caso_03",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [],
+      "razones_vs_linea_base": {
+        "rms": 0.979,
+        "desviacion": 0.979,
+        "valor_pico": 0.991,
+        "factor_cresta": 1.015,
+        "curtosis": 0.989
+      },
+      "justificacion": "Rodamiento 1 en tramo sano, antes del inicio de degradación (faltan 514); RMS 0.98 veces su línea base; ninguna variable supera su umbral."
+    },
+    {
+      "id": "caso_04",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [],
+      "razones_vs_linea_base": {
+        "rms": 1.002,
+        "desviacion": 1.002,
+        "valor_pico": 0.885,
+        "factor_cresta": 0.883,
+        "curtosis": 1.008
+      },
+      "justificacion": "Rodamiento 2 no falla en el set 2; RMS 1.00 veces su línea base; ninguna variable supera su umbral."
+    },
+    {
+      "id": "caso_05",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [],
+      "razones_vs_linea_base": {
+        "rms": 1.005,
+        "desviacion": 1.005,
+        "valor_pico": 0.871,
+        "factor_cresta": 0.867,
+        "curtosis": 0.945
+      },
+      "justificacion": "Rodamiento 3 no falla en el set 2; RMS 1.00 veces su línea base; ninguna variable supera su umbral."
+    },
+    {
+      "id": "caso_06",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [],
+      "razones_vs_linea_base": {
+        "rms": 0.999,
+        "desviacion": 0.998,
+        "valor_pico": 1.0,
+        "factor_cresta": 1.004,
+        "curtosis": 1.001
+      },
+      "justificacion": "Rodamiento 4 no falla en el set 2; RMS 1.00 veces su línea base; ninguna variable supera su umbral."
+    },
+    {
+      "id": "caso_07",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.249,
+        "desviacion": 1.249,
+        "valor_pico": 1.053,
+        "factor_cresta": 0.842,
+        "curtosis": 0.967
+      },
+      "justificacion": "Rodamiento 2 no falla en el set 2; RMS 1.25 veces su línea base; sobre su umbral: rms (1.25×), desviacion (1.25×)."
+    },
+    {
+      "id": "caso_08",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.169,
+        "desviacion": 1.169,
+        "valor_pico": 1.23,
+        "factor_cresta": 1.052,
+        "curtosis": 0.79
+      },
+      "justificacion": "Rodamiento 3 no falla en el set 2; RMS 1.17 veces su línea base; sobre su umbral: rms (1.17×), desviacion (1.17×)."
+    },
+    {
+      "id": "caso_09",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.286,
+        "desviacion": 1.287,
+        "valor_pico": 1.22,
+        "factor_cresta": 0.951,
+        "curtosis": 1.003
+      },
+      "justificacion": "Rodamiento 4 no falla en el set 2; RMS 1.29 veces su línea base; sobre su umbral: rms (1.29×), desviacion (1.29×)."
+    },
+    {
+      "id": "caso_10",
+      "nivel_riesgo_esperado": "bajo",
+      "variables_clave_esperadas": [
+        "valor_pico"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.016,
+        "desviacion": 1.016,
+        "valor_pico": 1.367,
+        "factor_cresta": 1.349,
+        "curtosis": 1.061
+      },
+      "justificacion": "Rodamiento 1 en tramo sano, antes del inicio de degradación (faltan 536); RMS 1.02 veces su línea base; sobre su umbral: valor_pico (1.37×)."
+    },
+    {
+      "id": "caso_11",
+      "nivel_riesgo_esperado": "medio",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.132,
+        "desviacion": 1.132,
+        "valor_pico": 1.046,
+        "factor_cresta": 0.926,
+        "curtosis": 0.99
+      },
+      "justificacion": "Rodamiento 1 en degradación previa a la ventana de falla (faltan 410); RMS 1.13 veces su línea base; sobre su umbral: rms (1.13×), desviacion (1.13×)."
+    },
+    {
+      "id": "caso_12",
+      "nivel_riesgo_esperado": "medio",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.356,
+        "desviacion": 1.357,
+        "valor_pico": 1.24,
+        "factor_cresta": 0.916,
+        "curtosis": 1.12
+      },
+      "justificacion": "Rodamiento 1 en degradación previa a la ventana de falla (faltan 334); RMS 1.36 veces su línea base; sobre su umbral: rms (1.36×), desviacion (1.36×)."
+    },
+    {
+      "id": "caso_13",
+      "nivel_riesgo_esperado": "medio",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico",
+        "curtosis"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 2.176,
+        "desviacion": 2.177,
+        "valor_pico": 2.075,
+        "factor_cresta": 0.955,
+        "curtosis": 1.566
+      },
+      "justificacion": "Rodamiento 1 en degradación previa a la ventana de falla (faltan 258); RMS 2.18 veces su línea base; sobre su umbral: rms (2.18×), desviacion (2.18×), valor_pico (2.07×), curtosis (1.57×)."
+    },
+    {
+      "id": "caso_14",
+      "nivel_riesgo_esperado": "medio",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.372,
+        "desviacion": 1.373,
+        "valor_pico": 1.333,
+        "factor_cresta": 0.973,
+        "curtosis": 1.178
+      },
+      "justificacion": "Rodamiento 1 en degradación previa a la ventana de falla (faltan 182); RMS 1.37 veces su línea base; sobre su umbral: rms (1.37×), desviacion (1.37×)."
+    },
+    {
+      "id": "caso_15",
+      "nivel_riesgo_esperado": "medio",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico",
+        "curtosis"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 2.108,
+        "desviacion": 2.109,
+        "valor_pico": 2.0,
+        "factor_cresta": 0.95,
+        "curtosis": 1.455
+      },
+      "justificacion": "Rodamiento 1 en degradación previa a la ventana de falla (faltan 144); RMS 2.11 veces su línea base; sobre su umbral: rms (2.11×), desviacion (2.11×), valor_pico (2.00×), curtosis (1.46×)."
+    },
+    {
+      "id": "caso_16",
+      "nivel_riesgo_esperado": "medio",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.283,
+        "desviacion": 1.283,
+        "valor_pico": 1.325,
+        "factor_cresta": 1.035,
+        "curtosis": 1.094
+      },
+      "justificacion": "Rodamiento 1 en degradación previa a la ventana de falla (faltan 202); RMS 1.28 veces su línea base; sobre su umbral: rms (1.28×), desviacion (1.28×)."
+    },
+    {
+      "id": "caso_17",
+      "nivel_riesgo_esperado": "alto",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico",
+        "curtosis"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 2.082,
+        "desviacion": 2.082,
+        "valor_pico": 2.366,
+        "factor_cresta": 1.139,
+        "curtosis": 1.392
+      },
+      "justificacion": "Rodamiento 1 dentro de las últimas 144 mediciones (faltan 143); RMS 2.08 veces su línea base; sobre su umbral: rms (2.08×), desviacion (2.08×), valor_pico (2.37×), curtosis (1.39×)."
+    },
+    {
+      "id": "caso_18",
+      "nivel_riesgo_esperado": "alto",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico",
+        "curtosis"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 2.09,
+        "desviacion": 2.09,
+        "valor_pico": 1.823,
+        "factor_cresta": 0.874,
+        "curtosis": 1.411
+      },
+      "justificacion": "Rodamiento 1 dentro de las últimas 144 mediciones (faltan 119); RMS 2.09 veces su línea base; sobre su umbral: rms (2.09×), desviacion (2.09×), valor_pico (1.82×), curtosis (1.41×)."
+    },
+    {
+      "id": "caso_19",
+      "nivel_riesgo_esperado": "alto",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico",
+        "curtosis"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.995,
+        "desviacion": 1.995,
+        "valor_pico": 2.139,
+        "factor_cresta": 1.075,
+        "curtosis": 1.678
+      },
+      "justificacion": "Rodamiento 1 dentro de las últimas 144 mediciones (faltan 96); RMS 1.99 veces su línea base; sobre su umbral: rms (1.99×), desviacion (2.00×), valor_pico (2.14×), curtosis (1.68×)."
+    },
+    {
+      "id": "caso_20",
+      "nivel_riesgo_esperado": "alto",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 2.243,
+        "desviacion": 2.244,
+        "valor_pico": 1.928,
+        "factor_cresta": 0.861,
+        "curtosis": 1.166
+      },
+      "justificacion": "Rodamiento 1 dentro de las últimas 144 mediciones (faltan 73); RMS 2.24 veces su línea base; sobre su umbral: rms (2.24×), desviacion (2.24×), valor_pico (1.93×)."
+    },
+    {
+      "id": "caso_21",
+      "nivel_riesgo_esperado": "alto",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico",
+        "curtosis"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 2.899,
+        "desviacion": 2.9,
+        "valor_pico": 2.498,
+        "factor_cresta": 0.863,
+        "curtosis": 1.286
+      },
+      "justificacion": "Rodamiento 1 dentro de las últimas 144 mediciones (faltan 49); RMS 2.90 veces su línea base; sobre su umbral: rms (2.90×), desviacion (2.90×), valor_pico (2.50×), curtosis (1.29×)."
+    },
+    {
+      "id": "caso_22",
+      "nivel_riesgo_esperado": "alto",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 3.378,
+        "desviacion": 3.379,
+        "valor_pico": 2.65,
+        "factor_cresta": 0.786,
+        "curtosis": 1.108
+      },
+      "justificacion": "Rodamiento 1 dentro de las últimas 144 mediciones (faltan 25); RMS 3.38 veces su línea base; sobre su umbral: rms (3.38×), desviacion (3.38×), valor_pico (2.65×)."
+    },
+    {
+      "id": "caso_23",
+      "nivel_riesgo_esperado": "alto",
+      "variables_clave_esperadas": [
+        "valor_pico",
+        "rms",
+        "desviacion",
+        "curtosis"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 6.249,
+        "desviacion": 6.251,
+        "valor_pico": 9.205,
+        "factor_cresta": 1.476,
+        "curtosis": 2.29
+      },
+      "justificacion": "Rodamiento 1 dentro de las últimas 144 mediciones (faltan 2); RMS 6.25 veces su línea base; sobre su umbral: valor_pico (9.21×), rms (6.25×), desviacion (6.25×), curtosis (2.29×)."
+    },
+    {
+      "id": "caso_24",
+      "nivel_riesgo_esperado": "alto",
+      "variables_clave_esperadas": [
+        "rms",
+        "desviacion",
+        "valor_pico"
+      ],
+      "razones_vs_linea_base": {
+        "rms": 1.535,
+        "desviacion": 1.536,
+        "valor_pico": 1.422,
+        "factor_cresta": 0.928,
+        "curtosis": 1.086
+      },
+      "justificacion": "Rodamiento 1 dentro de las últimas 144 mediciones (faltan 86); RMS 1.54 veces su línea base; sobre su umbral: rms (1.54×), desviacion (1.54×), valor_pico (1.42×)."
+    }
+  ]
+}

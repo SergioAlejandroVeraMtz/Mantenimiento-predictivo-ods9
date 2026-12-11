@@ -9,12 +9,14 @@ Mediciones **reales** del set 2 para probar el asistente LLM en el Sprint 3. No 
 | Archivo | Contenido |
 |---|---|
 | `casos_set2.json` | 24 casos: id, rodamiento, tiempo, las 5 features, etiqueta real `y` y metadatos de contexto |
+| `respuestas_esperadas_set2.json` | Respuesta esperada de cada caso (C2): nivel, variables clave, razones y justificación |
 | `README.md` | Este documento |
 
-Se regenera desde la raíz del repo, con la caché `data/processed/set2_features.csv` ya creada (`python src/ims.py`):
+Se regeneran desde la raíz del repo, con la caché `data/processed/set2_features.csv` ya creada (`python src/ims.py`):
 
 ```bash
-python src/casos_prueba.py
+python src/casos_prueba.py          # C1: casos_set2.json
+python src/respuestas_esperadas.py  # C2: respuestas_esperadas_set2.json (necesita el archivo anterior)
 ```
 
 ## Campos de cada caso
@@ -56,3 +58,34 @@ Sensibilidad del inicio de degradación al umbral (mediciones restantes hasta la
 
 - **Artefactos al final del set 2.** Las 2 últimas mediciones de cada rodamiento tienen RMS casi cero (entre 1 % y 4 % de la línea base). `src/ims.py` solo descarta filas con RMS menor al 1 % de la mediana del set (unos 0.0009), así que **no las quita** y quedan en la tabla. En el rodamiento 1 esas 2 filas cuentan como positivos. Este trabajo no modifica `ims.py`; queda como observación.
 - **Los rodamientos sanos también suben al final.** En sus últimas 144 mediciones, los rodamientos 2, 3 y 4 tienen un RMS mediano entre 1.16 y 1.28 veces su línea base, aunque `y = 0`. Son los casos difíciles de nivel bajo.
+
+## Respuestas esperadas (C2)
+
+> **Estado: propuesta pendiente de revisión por el equipo.** Las respuestas salen de una regla sobre los datos, no de un modelo, y todo proviene de una sola falla.
+
+Cada caso trae `nivel_riesgo_esperado`, `variables_clave_esperadas`, `razones_vs_linea_base` (valor de cada feature dividido entre la línea base de su rodamiento) y `justificacion` de una línea. La regla completa y los umbrales quedan guardados en la sección `regla` del JSON.
+
+**Nivel de riesgo**
+- **alto:** rodamiento que falla, dentro de las últimas 144 mediciones.
+- **medio:** rodamiento que falla, desde el inicio de degradación (umbral 1.01 del RMS suavizado) hasta antes de las últimas 144.
+- **bajo:** rodamientos que no fallan y tramo sano del que falla.
+
+**Variables clave esperadas:** las features cuya razón contra la línea base supera el umbral de esa variable, ordenadas por razón/umbral y con un máximo de 3 señales. Si ninguna lo supera, la lista queda vacía. Cada umbral es el percentil 99 de las razones de esa variable en las mediciones 145 a 451 de los cuatro rodamientos (tramo sano de referencia):
+
+| Variable | rms | desviacion | valor_pico | factor_cresta | curtosis |
+|---|---|---|---|---|---|
+| Umbral (veces la línea base) | 1.021 | 1.021 | 1.350 | 1.379 | 1.224 |
+
+`rms` y `desviacion` son casi idénticas (la señal tiene media cercana a cero), así que cuentan como una sola señal y se listan las dos.
+
+**Resultado de la regla:** los 6 casos bajos fáciles no tienen variables clave; en los difíciles bajos aparecen `rms` y `desviacion` (rodamientos 2, 3 y 4) o `valor_pico` (pico aislado del rodamiento 1); en medio y alto casi siempre `rms`, `desviacion` y `valor_pico`, y a veces `curtosis`. `factor_cresta` nunca supera su umbral en estos casos.
+
+### Pendiente de revisión por el equipo
+
+1. **Umbrales por variable:** confirmar el percentil 99 y el tramo de referencia (mediciones 145 a 451).
+2. **Umbral de degradación (1.01):** de él depende dónde empieza el nivel medio. Sensibilidad: 1.01 → 448, 1.02 → 441, 1.05 → 433, 1.10 → 421 mediciones antes de la falla.
+3. **Rodamientos 2, 3 y 4:** se marcan `bajo` porque no fallan en el set 2, aunque su RMS llega a 1.16 a 1.28 veces la línea base al final. Decidir si un técnico los calificaría `bajo` o `medio`.
+4. **rms y desviacion como una sola señal:** confirmar el tratamiento. Con SHAP puede repartirse la importancia entre ambas de forma arbitraria.
+5. **Frontera medio/alto:** se define por la etiqueta (últimas 144 mediciones). Los casos `caso_15` y `caso_17` tienen features casi iguales; el nivel cambia por cercanía a la falla, no porque cambie la señal.
+6. **Un solo evento:** los casos medio y alto no son independientes entre sí.
+7. **Alcance de las variables clave:** describen qué se desvía más de la línea base en la medición. No son la causa de la falla ni lo que el modelo usa para decidir (eso se compara con SHAP en C4).
