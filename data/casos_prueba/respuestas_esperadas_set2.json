@@ -173,11 +173,11 @@
         "desviacion"
       ],
       "razones_vs_linea_base": {
-        "rms": 1.169,
-        "desviacion": 1.169,
-        "valor_pico": 1.23,
-        "factor_cresta": 1.052,
-        "curtosis": 0.79
+        "rms": 1.172,
+        "desviacion": 1.172,
+        "valor_pico": 0.885,
+        "factor_cresta": 0.755,
+        "curtosis": 0.789
       },
       "justificacion": "Rodamiento 3 no falla en el set 2; RMS 1.17 veces su línea base; sobre su umbral: rms (1.17×), desviacion (1.17×)."
     },

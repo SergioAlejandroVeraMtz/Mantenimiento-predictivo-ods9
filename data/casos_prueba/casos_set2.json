@@ -215,14 +215,14 @@
     {
       "id": "caso_08",
       "rodamiento": 3,
-      "tiempo": "2004-02-19 02:22:39",
-      "indice_medicion": 959,
+      "tiempo": "2004-02-18 18:12:39",
+      "indice_medicion": 910,
       "features": {
-        "rms": 0.12214,
-        "desviacion": 0.122137,
-        "valor_pico": 0.937,
-        "factor_cresta": 7.671524,
-        "curtosis": 3.475181
+        "rms": 0.122441,
+        "desviacion": 0.122432,
+        "valor_pico": 0.674,
+        "factor_cresta": 5.50471,
+        "curtosis": 3.47377
       },
       "y": 0,
       "mediciones_restantes_hasta_falla": null,

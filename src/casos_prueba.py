@@ -111,6 +111,16 @@ def repartidos(indices, k):
     return [indices[int(round(p))] for p in np.linspace(0, len(indices) - 1, k)]
 
 
+def mas_cercano(serie, objetivo, tolerancia=1e-9):
+    """Índice del valor más cercano al objetivo. Si hay empate (por ejemplo, la mediana de un
+    número par de valores deja a dos equidistantes), gana la medición más antigua.
+
+    Sin este desempate explícito, el resultado dependería de errores de redondeo de la máquina.
+    """
+    distancia = (serie - objetivo).abs()
+    return distancia.index[distancia <= distancia.min() + tolerancia].min()
+
+
 def seleccionar(series, ctx):
     """Elige los casos con criterios objetivos. Devuelve una lista de diccionarios sin id."""
     rod_f = ctx["rodamiento_falla"]
@@ -146,7 +156,7 @@ def seleccionar(series, ctx):
         t = series[rod]["tabla"]
         ultimas = t.index[(t.index >= n - MEDICIONES_ETIQUETA) & ~t["artefacto"]]
         mediana = t.loc[ultimas, "razon_rms"].median()
-        i = (t.loc[ultimas, "razon_rms"] - mediana).abs().idxmin()
+        i = mas_cercano(t.loc[ultimas, "razon_rms"], mediana)
         agregar(rod, int(i), "bajo", "sano_sin_falla",
                 f"Difícil: rodamiento que no falla, con el RMS en la mediana de sus últimas {MEDICIONES_ETIQUETA} "
                 f"mediciones ({mediana:.2f} veces su línea base)", dificil=True)
