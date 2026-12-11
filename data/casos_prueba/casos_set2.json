@@ -1,0 +1,556 @@
+{
+  "descripcion": "Casos de prueba del asistente: mediciones reales del set 2 de IMS Bearings (Sprint 2, C1).",
+  "advertencia": "El set 2 tiene una sola falla (rodamiento 1). Todos los casos de nivel medio y alto salen de ese único evento.",
+  "seleccion_independiente_de_modelos": true,
+  "parametros": {
+    "n_linea_base": 144,
+    "ventana_suavizado": 36,
+    "referencia_mediciones": [
+      145,
+      451
+    ],
+    "mediciones_ventana_etiqueta": 144,
+    "minutos_por_medicion": 10,
+    "umbral_degradacion": 1.01,
+    "sensibilidad_inicio_degradacion": {
+      "1.01": 448,
+      "1.02": 441,
+      "1.05": 433,
+      "1.1": 421
+    },
+    "rodamiento_falla": 1,
+    "inicio_degradacion": {
+      "indice_medicion": 535,
+      "tiempo": "2004-02-16 03:42:39",
+      "mediciones_restantes_hasta_falla": 448
+    },
+    "inicio_ventana_falla": {
+      "indice_medicion": 840,
+      "tiempo": "2004-02-18 06:32:39"
+    }
+  },
+  "mediciones_excluidas_por_artefacto": [
+    {
+      "rodamiento": 1,
+      "tiempo": "2004-02-19 06:12:39",
+      "razon_rms": 0.027
+    },
+    {
+      "rodamiento": 1,
+      "tiempo": "2004-02-19 06:22:39",
+      "razon_rms": 0.02
+    },
+    {
+      "rodamiento": 2,
+      "tiempo": "2004-02-19 06:12:39",
+      "razon_rms": 0.042
+    },
+    {
+      "rodamiento": 2,
+      "tiempo": "2004-02-19 06:22:39",
+      "razon_rms": 0.013
+    },
+    {
+      "rodamiento": 3,
+      "tiempo": "2004-02-19 06:12:39",
+      "razon_rms": 0.038
+    },
+    {
+      "rodamiento": 3,
+      "tiempo": "2004-02-19 06:22:39",
+      "razon_rms": 0.011
+    },
+    {
+      "rodamiento": 4,
+      "tiempo": "2004-02-19 06:12:39",
+      "razon_rms": 0.039
+    },
+    {
+      "rodamiento": 4,
+      "tiempo": "2004-02-19 06:22:39",
+      "razon_rms": 0.038
+    }
+  ],
+  "casos": [
+    {
+      "id": "caso_01",
+      "rodamiento": 1,
+      "tiempo": "2004-02-13 21:22:39",
+      "indice_medicion": 209,
+      "features": {
+        "rms": 0.076694,
+        "desviacion": 0.076671,
+        "valor_pico": 0.515,
+        "factor_cresta": 6.714958,
+        "curtosis": 3.454257
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 774,
+      "horas_operacion_restantes": 129.0,
+      "tramo": "sano",
+      "estrato": "bajo",
+      "dificil": false,
+      "criterio_seleccion": "Tramo sano del rodamiento que falla, repartido de forma pareja entre la línea base y el inicio de la degradación"
+    },
+    {
+      "id": "caso_02",
+      "rodamiento": 1,
+      "tiempo": "2004-02-14 19:02:39",
+      "indice_medicion": 339,
+      "features": {
+        "rms": 0.078256,
+        "desviacion": 0.07823,
+        "valor_pico": 0.381,
+        "factor_cresta": 4.868647,
+        "curtosis": 3.321234
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 644,
+      "horas_operacion_restantes": 107.3,
+      "tramo": "sano",
+      "estrato": "bajo",
+      "dificil": false,
+      "criterio_seleccion": "Tramo sano del rodamiento que falla, repartido de forma pareja entre la línea base y el inicio de la degradación"
+    },
+    {
+      "id": "caso_03",
+      "rodamiento": 1,
+      "tiempo": "2004-02-15 16:42:39",
+      "indice_medicion": 469,
+      "features": {
+        "rms": 0.075789,
+        "desviacion": 0.075765,
+        "valor_pico": 0.398,
+        "factor_cresta": 5.251441,
+        "curtosis": 3.408061
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 514,
+      "horas_operacion_restantes": 85.7,
+      "tramo": "sano",
+      "estrato": "bajo",
+      "dificil": false,
+      "criterio_seleccion": "Tramo sano del rodamiento que falla, repartido de forma pareja entre la línea base y el inicio de la degradación"
+    },
+    {
+      "id": "caso_04",
+      "rodamiento": 2,
+      "tiempo": "2004-02-14 12:02:39",
+      "indice_medicion": 297,
+      "features": {
+        "rms": 0.095516,
+        "desviacion": 0.09551,
+        "valor_pico": 0.417,
+        "factor_cresta": 4.365747,
+        "curtosis": 3.221024
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": null,
+      "horas_operacion_restantes": null,
+      "tramo": "sano_sin_falla",
+      "estrato": "bajo",
+      "dificil": false,
+      "criterio_seleccion": "Rodamiento que no falla en el set 2, en el punto medio del tramo de referencia"
+    },
+    {
+      "id": "caso_05",
+      "rodamiento": 3,
+      "tiempo": "2004-02-14 12:02:39",
+      "indice_medicion": 297,
+      "features": {
+        "rms": 0.10497,
+        "desviacion": 0.104958,
+        "valor_pico": 0.664,
+        "factor_cresta": 6.325636,
+        "curtosis": 4.157391
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": null,
+      "horas_operacion_restantes": null,
+      "tramo": "sano_sin_falla",
+      "estrato": "bajo",
+      "dificil": false,
+      "criterio_seleccion": "Rodamiento que no falla en el set 2, en el punto medio del tramo de referencia"
+    },
+    {
+      "id": "caso_06",
+      "rodamiento": 4,
+      "tiempo": "2004-02-14 12:02:39",
+      "indice_medicion": 297,
+      "features": {
+        "rms": 0.05547,
+        "desviacion": 0.055374,
+        "valor_pico": 0.254,
+        "factor_cresta": 4.579074,
+        "curtosis": 3.138366
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": null,
+      "horas_operacion_restantes": null,
+      "tramo": "sano_sin_falla",
+      "estrato": "bajo",
+      "dificil": false,
+      "criterio_seleccion": "Rodamiento que no falla en el set 2, en el punto medio del tramo de referencia"
+    },
+    {
+      "id": "caso_07",
+      "rodamiento": 2,
+      "tiempo": "2004-02-18 17:32:39",
+      "indice_medicion": 906,
+      "features": {
+        "rms": 0.11907,
+        "desviacion": 0.119061,
+        "valor_pico": 0.496,
+        "factor_cresta": 4.165613,
+        "curtosis": 3.089133
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": null,
+      "horas_operacion_restantes": null,
+      "tramo": "sano_sin_falla",
+      "estrato": "bajo",
+      "dificil": true,
+      "criterio_seleccion": "Difícil: rodamiento que no falla, con el RMS en la mediana de sus últimas 144 mediciones (1.25 veces su línea base)"
+    },
+    {
+      "id": "caso_08",
+      "rodamiento": 3,
+      "tiempo": "2004-02-19 02:22:39",
+      "indice_medicion": 959,
+      "features": {
+        "rms": 0.12214,
+        "desviacion": 0.122137,
+        "valor_pico": 0.937,
+        "factor_cresta": 7.671524,
+        "curtosis": 3.475181
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": null,
+      "horas_operacion_restantes": null,
+      "tramo": "sano_sin_falla",
+      "estrato": "bajo",
+      "dificil": true,
+      "criterio_seleccion": "Difícil: rodamiento que no falla, con el RMS en la mediana de sus últimas 144 mediciones (1.17 veces su línea base)"
+    },
+    {
+      "id": "caso_09",
+      "rodamiento": 4,
+      "tiempo": "2004-02-18 14:42:39",
+      "indice_medicion": 889,
+      "features": {
+        "rms": 0.071436,
+        "desviacion": 0.071364,
+        "valor_pico": 0.31,
+        "factor_cresta": 4.339523,
+        "curtosis": 3.146669
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": null,
+      "horas_operacion_restantes": null,
+      "tramo": "sano_sin_falla",
+      "estrato": "bajo",
+      "dificil": true,
+      "criterio_seleccion": "Difícil: rodamiento que no falla, con el RMS en la mediana de sus últimas 144 mediciones (1.29 veces su línea base)"
+    },
+    {
+      "id": "caso_10",
+      "rodamiento": 1,
+      "tiempo": "2004-02-15 13:02:39",
+      "indice_medicion": 447,
+      "features": {
+        "rms": 0.078635,
+        "desviacion": 0.078618,
+        "valor_pico": 0.549,
+        "factor_cresta": 6.981654,
+        "curtosis": 3.656807
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 536,
+      "horas_operacion_restantes": 89.3,
+      "tramo": "sano",
+      "estrato": "bajo",
+      "dificil": true,
+      "criterio_seleccion": "Difícil: pico aislado en el tramo sano del rodamiento que falla (mayor factor de cresta relativo a su línea base)"
+    },
+    {
+      "id": "caso_11",
+      "rodamiento": 1,
+      "tiempo": "2004-02-16 10:02:39",
+      "indice_medicion": 573,
+      "features": {
+        "rms": 0.087647,
+        "desviacion": 0.087622,
+        "valor_pico": 0.42,
+        "factor_cresta": 4.791961,
+        "curtosis": 3.413728
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 410,
+      "horas_operacion_restantes": 68.3,
+      "tramo": "degradacion",
+      "estrato": "medio",
+      "dificil": false,
+      "criterio_seleccion": "Etapa de degradación previa a la ventana de falla, repartida de forma pareja"
+    },
+    {
+      "id": "caso_12",
+      "rodamiento": 1,
+      "tiempo": "2004-02-16 22:42:39",
+      "indice_medicion": 649,
+      "features": {
+        "rms": 0.105028,
+        "desviacion": 0.105006,
+        "valor_pico": 0.498,
+        "factor_cresta": 4.741597,
+        "curtosis": 3.859403
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 334,
+      "horas_operacion_restantes": 55.7,
+      "tramo": "degradacion",
+      "estrato": "medio",
+      "dificil": false,
+      "criterio_seleccion": "Etapa de degradación previa a la ventana de falla, repartida de forma pareja"
+    },
+    {
+      "id": "caso_13",
+      "rodamiento": 1,
+      "tiempo": "2004-02-17 11:22:39",
+      "indice_medicion": 725,
+      "features": {
+        "rms": 0.168479,
+        "desviacion": 0.168459,
+        "valor_pico": 0.833,
+        "factor_cresta": 4.944239,
+        "curtosis": 5.398438
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 258,
+      "horas_operacion_restantes": 43.0,
+      "tramo": "degradacion",
+      "estrato": "medio",
+      "dificil": false,
+      "criterio_seleccion": "Etapa de degradación previa a la ventana de falla, repartida de forma pareja"
+    },
+    {
+      "id": "caso_14",
+      "rodamiento": 1,
+      "tiempo": "2004-02-18 00:02:39",
+      "indice_medicion": 801,
+      "features": {
+        "rms": 0.106245,
+        "desviacion": 0.106232,
+        "valor_pico": 0.535,
+        "factor_cresta": 5.035525,
+        "curtosis": 4.061653
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 182,
+      "horas_operacion_restantes": 30.3,
+      "tramo": "degradacion",
+      "estrato": "medio",
+      "dificil": false,
+      "criterio_seleccion": "Etapa de degradación previa a la ventana de falla, repartida de forma pareja"
+    },
+    {
+      "id": "caso_15",
+      "rodamiento": 1,
+      "tiempo": "2004-02-18 06:22:39",
+      "indice_medicion": 839,
+      "features": {
+        "rms": 0.163248,
+        "desviacion": 0.163239,
+        "valor_pico": 0.803,
+        "factor_cresta": 4.918883,
+        "curtosis": 5.014789
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 144,
+      "horas_operacion_restantes": 24.0,
+      "tramo": "degradacion",
+      "estrato": "medio",
+      "dificil": true,
+      "criterio_seleccion": "Difícil: última medición antes de las últimas 144 (frontera con el nivel alto)"
+    },
+    {
+      "id": "caso_16",
+      "rodamiento": 1,
+      "tiempo": "2004-02-17 20:42:39",
+      "indice_medicion": 781,
+      "features": {
+        "rms": 0.099324,
+        "desviacion": 0.099306,
+        "valor_pico": 0.532,
+        "factor_cresta": 5.356186,
+        "curtosis": 3.771793
+      },
+      "y": 0,
+      "mediciones_restantes_hasta_falla": 202,
+      "horas_operacion_restantes": 33.7,
+      "tramo": "degradacion",
+      "estrato": "medio",
+      "dificil": true,
+      "criterio_seleccion": "Difícil: medición de la segunda mitad de la etapa de degradación con el menor RMS relativo (parece poco deteriorada)"
+    },
+    {
+      "id": "caso_17",
+      "rodamiento": 1,
+      "tiempo": "2004-02-18 06:32:39",
+      "indice_medicion": 840,
+      "features": {
+        "rms": 0.161178,
+        "desviacion": 0.161165,
+        "valor_pico": 0.95,
+        "factor_cresta": 5.894109,
+        "curtosis": 4.797567
+      },
+      "y": 1,
+      "mediciones_restantes_hasta_falla": 143,
+      "horas_operacion_restantes": 23.8,
+      "tramo": "ventana_falla",
+      "estrato": "alto",
+      "dificil": false,
+      "criterio_seleccion": "Ventana de las últimas 144 mediciones, repartida de forma pareja (incluye ambos extremos)"
+    },
+    {
+      "id": "caso_18",
+      "rodamiento": 1,
+      "tiempo": "2004-02-18 10:32:39",
+      "indice_medicion": 864,
+      "features": {
+        "rms": 0.161813,
+        "desviacion": 0.161799,
+        "valor_pico": 0.732,
+        "factor_cresta": 4.523738,
+        "curtosis": 4.862281
+      },
+      "y": 1,
+      "mediciones_restantes_hasta_falla": 119,
+      "horas_operacion_restantes": 19.8,
+      "tramo": "ventana_falla",
+      "estrato": "alto",
+      "dificil": false,
+      "criterio_seleccion": "Ventana de las últimas 144 mediciones, repartida de forma pareja (incluye ambos extremos)"
+    },
+    {
+      "id": "caso_19",
+      "rodamiento": 1,
+      "tiempo": "2004-02-18 14:22:39",
+      "indice_medicion": 887,
+      "features": {
+        "rms": 0.154439,
+        "desviacion": 0.154437,
+        "valor_pico": 0.859,
+        "factor_cresta": 5.562062,
+        "curtosis": 5.784423
+      },
+      "y": 1,
+      "mediciones_restantes_hasta_falla": 96,
+      "horas_operacion_restantes": 16.0,
+      "tramo": "ventana_falla",
+      "estrato": "alto",
+      "dificil": false,
+      "criterio_seleccion": "Ventana de las últimas 144 mediciones, repartida de forma pareja (incluye ambos extremos)"
+    },
+    {
+      "id": "caso_20",
+      "rodamiento": 1,
+      "tiempo": "2004-02-18 18:12:39",
+      "indice_medicion": 910,
+      "features": {
+        "rms": 0.173696,
+        "desviacion": 0.173683,
+        "valor_pico": 0.774,
+        "factor_cresta": 4.456069,
+        "curtosis": 4.020375
+      },
+      "y": 1,
+      "mediciones_restantes_hasta_falla": 73,
+      "horas_operacion_restantes": 12.2,
+      "tramo": "ventana_falla",
+      "estrato": "alto",
+      "dificil": false,
+      "criterio_seleccion": "Ventana de las últimas 144 mediciones, repartida de forma pareja (incluye ambos extremos)"
+    },
+    {
+      "id": "caso_21",
+      "rodamiento": 1,
+      "tiempo": "2004-02-18 22:12:39",
+      "indice_medicion": 934,
+      "features": {
+        "rms": 0.224457,
+        "desviacion": 0.224452,
+        "valor_pico": 1.003,
+        "factor_cresta": 4.468556,
+        "curtosis": 4.431368
+      },
+      "y": 1,
+      "mediciones_restantes_hasta_falla": 49,
+      "horas_operacion_restantes": 8.2,
+      "tramo": "ventana_falla",
+      "estrato": "alto",
+      "dificil": false,
+      "criterio_seleccion": "Ventana de las últimas 144 mediciones, repartida de forma pareja (incluye ambos extremos)"
+    },
+    {
+      "id": "caso_22",
+      "rodamiento": 1,
+      "tiempo": "2004-02-19 02:12:39",
+      "indice_medicion": 958,
+      "features": {
+        "rms": 0.261531,
+        "desviacion": 0.261519,
+        "valor_pico": 1.064,
+        "factor_cresta": 4.068348,
+        "curtosis": 3.819911
+      },
+      "y": 1,
+      "mediciones_restantes_hasta_falla": 25,
+      "horas_operacion_restantes": 4.2,
+      "tramo": "ventana_falla",
+      "estrato": "alto",
+      "dificil": false,
+      "criterio_seleccion": "Ventana de las últimas 144 mediciones, repartida de forma pareja (incluye ambos extremos)"
+    },
+    {
+      "id": "caso_23",
+      "rodamiento": 1,
+      "tiempo": "2004-02-19 06:02:39",
+      "indice_medicion": 981,
+      "features": {
+        "rms": 0.483835,
+        "desviacion": 0.483832,
+        "valor_pico": 3.696,
+        "factor_cresta": 7.638962,
+        "curtosis": 7.891755
+      },
+      "y": 1,
+      "mediciones_restantes_hasta_falla": 2,
+      "horas_operacion_restantes": 0.3,
+      "tramo": "ventana_falla",
+      "estrato": "alto",
+      "dificil": false,
+      "criterio_seleccion": "Ventana de las últimas 144 mediciones, repartida de forma pareja (incluye ambos extremos)"
+    },
+    {
+      "id": "caso_24",
+      "rodamiento": 1,
+      "tiempo": "2004-02-18 16:02:39",
+      "indice_medicion": 897,
+      "features": {
+        "rms": 0.118881,
+        "desviacion": 0.118854,
+        "valor_pico": 0.571,
+        "factor_cresta": 4.803137,
+        "curtosis": 3.744225
+      },
+      "y": 1,
+      "mediciones_restantes_hasta_falla": 86,
+      "horas_operacion_restantes": 14.3,
+      "tramo": "ventana_falla",
+      "estrato": "alto",
+      "dificil": true,
+      "criterio_seleccion": "Difícil: medición de la ventana de falla con el menor RMS relativo (parece poco deteriorada)"
+    }
+  ]
+}
