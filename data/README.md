@@ -71,6 +71,7 @@ Canales del set 1: rodamiento 1 = canales 1 y 2, rodamiento 2 = 3 y 4, rodamient
 **Motivo del corte:** el README dice que la falla del rodamiento 3 del set 3 ocurre al final del experimento, que termina el 4 de abril a las 19:01:57. Incluir los archivos posteriores movería esa falla y la etiqueta de 24 horas quedaría mal.
 
 **Momento de falla por rodamiento (último archivo del experimento):**
+
 - Set 1, rodamiento 3: último archivo del set 1 (falla en pista interna).
 - Set 1, rodamiento 4: último archivo del set 1 (falla en elemento rodante).
 - Set 2, rodamiento 1: 2004.02.19 06:22:39 (falla en pista externa).
@@ -97,6 +98,44 @@ Canal del chequeo: set 1 rodamiento 3 = canal 5; set 1 rodamiento 4 = canal 7; s
 | Set 2, rodamiento 1 | 984 | 0.0777 | 0.1996 | 0.7250 (2004-02-19 05:42:39) | Coincide con el fin del experimento. |
 
 **Conclusiones:**
+
 - Las fechas de falla del README coinciden con la tendencia en los rodamientos 3 del set 1 y 1 del set 2.
 - En el set 1, rodamiento 4, el pico de RMS está al inicio, en un transitorio que el filtro de artefactos (cerca de cero) no detecta. Iván debe revisarlo en el EDA y decidir si se deja, se recorta o se documenta.
 - Con esto, el set 3 sigue excluido, y los sets 1 y 2 quedan validados para la etiqueta de 24 horas.
+
+## Análisis Exploratorio de Datos (EDA) — IMS Bearings
+
+Se ejecutó `notebooks/01_eda_ims.py` sobre los datos reales de vibración de IMS Bearings (NASA), utilizando **Set 1** para entrenamiento y **Set 2** para validación temporal (Set 3 excluido).
+
+### Calidad y estructura de los datos
+
+* **Set 1 (entrenamiento):** 8,624 registros (`2,156` mediciones por cada uno de los 4 rodamientos), del `2003-10-22 12:06:24` al `2003-11-25 23:39:56`. **0 nulos** y **0 duplicados** en `(tiempo, rodamiento)`.
+* **Set 2 (validación):** 3,936 registros (`984` mediciones por cada uno de los 4 rodamientos), del `2004-02-12 10:32:39` al `2004-02-19 06:22:39`. **0 nulos** y **0 duplicados**.
+
+### Intervalos de muestreo
+
+* En el **Set 2**, la separación entre mediciones es completamente regular (**10 minutos** en las 983 diferencias).
+* En el **Set 1**, predominan intervalos de **10 minutos** (1,962), pero existen 148 intervalos de **5 minutos** y algunas pausas menores, lo que confirma la decisión del equipo de etiquetar las fallas por **número de mediciones** (últimas 144) y no por horas de reloj.
+
+### Desbalance de clases
+
+* **Set 1:** Fallan los rodamientos **3 y 4** (`144` positivos c/u = `6.68%` por rodamiento). En total: **288 positivos de 8,624 (3.34%)**.
+* **Set 2:** Falla únicamente el rodamiento **1** (`144` positivos = `14.63%` del rodamiento). En total: **144 positivos de 3,936 (3.66%)**.
+  > **Advertencia metodológica:** El Set 2 contiene una sola falla real, por lo que las métricas reportadas deben interpretarse con cautela.
+
+### Correlación entre features y etiqueta (Set 1)
+
+* **Alta colinealidad:**
+  * `rms` y `desviacion` tienen correlación de **0.956** (la media de la señal de vibración es cercana a 0, por lo que aportan prácticamente la misma información).
+  * `valor_pico` y `factor_cresta` tienen correlación de **0.953** (y `factor_cresta` vs. `curtosis`: **0.854**).
+* **Correlación con la etiqueta de falla (`y`):**
+  * `desviacion`: **0.484**
+  * `rms`: **0.460**
+  * `valor_pico`: **0.402**
+  * `factor_cresta`: **0.312**
+  * `curtosis`: **0.207**
+
+  ### Decisión sobre el transitorio inicial (Set 1, rodamiento 4 — I2)
+
+- **Decisión:** Se **conserva y documenta** (no se recorta).
+- **Justificación:** El pico de RMS registrado al inicio (`0.2373` el `2003-10-22 14:04:13`) corresponde a un transitorio de arranque/asentamiento. En planta real también pueden ocurrir transitorios similares; conservarlo evita sesgar el entrenamiento y permite mitigar falsas alarmas mediante **variables de tendencia y suavizado** (como `rms_roll_mean` y `rms_slope`).
