@@ -17,6 +17,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.append(str(RAIZ / "src"))
 
 from features import extraer_features  # noqa: E402
+from ims import cargar  # noqa: E402
 
 RUTA_MODELO = RAIZ / "models" / "modelo_final.joblib"
 
@@ -48,7 +49,7 @@ def predecir_ventana(senal, paquete=None):
 
 if __name__ == "__main__":
     paquete = cargar_modelo()
-    tabla = pd.read_csv(RAIZ / "data" / "processed" / "set2_features.csv")
+    tabla = cargar("set2")  # trae la columna y (etiqueta), que el caché crudo no tiene
     for etiqueta in [1, 0]:
         fila = tabla[tabla["y"] == etiqueta].iloc[0]
         resultado = predecir_features(fila.to_dict(), paquete)
