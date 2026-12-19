@@ -45,15 +45,20 @@ def armar_prompt(prediccion, id_equipo, lecturas):
     return plantilla
 
 
-def consultar_asistente(prediccion, id_equipo, lecturas):
-    """Llama al LLM y devuelve el JSON como diccionario. Lanza error si la salida no es JSON válido."""
+def llamar_llm(prompt):
+    """Envía el prompt al modelo y devuelve el texto crudo de la respuesta."""
     cliente = genai.Client(api_key=CLAVE_LLM)
     respuesta = cliente.models.generate_content(
         model=MODELO_LLM,
-        contents=armar_prompt(prediccion, id_equipo, lecturas),
+        contents=prompt,
         config=types.GenerateContentConfig(max_output_tokens=800),
     )
-    texto = respuesta.text.strip()
+    return respuesta.text.strip()
+
+
+def consultar_asistente(prediccion, id_equipo, lecturas):
+    """Llama al LLM y devuelve el JSON como diccionario. Lanza error si la salida no es JSON válido."""
+    texto = llamar_llm(armar_prompt(prediccion, id_equipo, lecturas))
     if texto.startswith("```"):
         texto = texto.strip("`").removeprefix("json").strip()
     return json.loads(texto)
