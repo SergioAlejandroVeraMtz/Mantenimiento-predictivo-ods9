@@ -1,7 +1,8 @@
 """Asistente LLM: convierte una predicción del modelo en un diagnóstico en JSON.
 
 Usa el prompt versionado src/prompts/asistente_v1.txt y la API de Anthropic.
-La clave va en .env como ANTHROPIC_API_KEY (nunca en el código).
+El proveedor se configura en .env (LLM_BASE_URL, LLM_API_KEY, LLM_MODEL). Por defecto
+usa el plan gratuito de Google Gemini, con el formato compatible con OpenAI.
 
 Ejecutar desde la raíz del repo, con una fila real del set 2:
     python src/asistente.py
@@ -16,7 +17,7 @@ from dotenv import load_dotenv
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.append(str(RAIZ / "src"))
 
-import anthropic  # noqa: E402
+from openai import OpenAI  # noqa: E402
 
 from ims import cargar  # noqa: E402
 from predecir import cargar_modelo, predecir_features  # noqa: E402
@@ -24,7 +25,9 @@ from predecir import cargar_modelo, predecir_features  # noqa: E402
 load_dotenv(RAIZ / ".env")
 
 RUTA_PROMPT = RAIZ / "src" / "prompts" / "asistente_v1.txt"
-MODELO_LLM = os.getenv("LLM_MODEL", "claude-haiku-5-5")
+MODELO_LLM = os.getenv("LLM_MODEL", "gemini-2.5-flash")
+URL_LLM = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
+CLAVE_LLM = os.getenv("LLM_API_KEY", "")
 
 
 def armar_prompt(prediccion, id_equipo, lecturas):
@@ -44,13 +47,15 @@ def armar_prompt(prediccion, id_equipo, lecturas):
 
 def consultar_asistente(prediccion, id_equipo, lecturas):
     """Llama al LLM y devuelve el JSON como diccionario. Lanza error si la salida no es JSON válido."""
-    cliente = anthropic.Anthropic()  # lee ANTHROPIC_API_KEY del entorno
-    respuesta = cliente.messages.create(
+    cliente = OpenAI(base_url=URL_LLM, api_key=CLAVE_LLM)
+    respuesta = cliente.chat.completions.create(
         model=MODELO_LLM,
         max_tokens=800,
         messages=[{"role": "user", "content": armar_prompt(prediccion, id_equipo, lecturas)}],
     )
-    texto = respuesta.content[0].text.strip()
+    texto = respuesta.choices[0].message.content.strip()
+    if texto.startswith("```"):
+        texto = texto.strip("`").removeprefix("json").strip()
     return json.loads(texto)
 
 
