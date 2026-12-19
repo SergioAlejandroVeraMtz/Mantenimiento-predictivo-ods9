@@ -30,15 +30,16 @@ MODELO_LLM = os.getenv("LLM_MODEL", "gemini-2.5-flash").removeprefix("models/")
 CLAVE_LLM = os.getenv("LLM_API_KEY", "")
 
 
-def armar_prompt(prediccion, id_equipo, lecturas):
+def armar_prompt(prediccion, id_equipo, lecturas, razones=None, ruta=RUTA_PROMPT):
     """Rellena la plantilla. Se usa replace y no format, porque la plantilla tiene llaves JSON."""
-    plantilla = RUTA_PROMPT.read_text(encoding="utf-8")
+    plantilla = Path(ruta).read_text(encoding="utf-8")
     valores = {
         "{id_equipo}": id_equipo,
         "{probabilidad}": str(prediccion["probabilidad_falla"]),
         "{umbral}": str(prediccion["umbral"]),
         "{variables_shap}": ", ".join(prediccion["variables_mas_influyentes"]),
         "{lecturas}": json.dumps(lecturas, ensure_ascii=False),
+        "{razones}": json.dumps(razones or {}, ensure_ascii=False),
     }
     for marca, valor in valores.items():
         plantilla = plantilla.replace(marca, valor)
