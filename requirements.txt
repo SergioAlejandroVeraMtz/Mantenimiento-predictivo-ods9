@@ -18,5 +18,5 @@ streamlit>=1.30
 python-dotenv>=1.0
 
 # LLM: instala el SDK de tu proveedor elegido
-openai>=1.0
+google-genai>=1.0
 # openai

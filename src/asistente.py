@@ -1,8 +1,8 @@
 """Asistente LLM: convierte una predicción del modelo en un diagnóstico en JSON.
 
 Usa el prompt versionado src/prompts/asistente_v1.txt y la API de Anthropic.
-El proveedor se configura en .env (LLM_BASE_URL, LLM_API_KEY, LLM_MODEL). Por defecto
-usa el plan gratuito de Google Gemini, con el formato compatible con OpenAI.
+Usa el plan gratuito de Google Gemini (SDK google-genai). La clave va en .env como
+LLM_API_KEY y el modelo en LLM_MODEL.
 
 Ejecutar desde la raíz del repo, con una fila real del set 2:
     python src/asistente.py
@@ -17,7 +17,8 @@ from dotenv import load_dotenv
 RAIZ = Path(__file__).resolve().parent.parent
 sys.path.append(str(RAIZ / "src"))
 
-from openai import OpenAI  # noqa: E402
+from google import genai  # noqa: E402
+from google.genai import types  # noqa: E402
 
 from ims import cargar  # noqa: E402
 from predecir import cargar_modelo, predecir_features  # noqa: E402
@@ -25,8 +26,7 @@ from predecir import cargar_modelo, predecir_features  # noqa: E402
 load_dotenv(RAIZ / ".env")
 
 RUTA_PROMPT = RAIZ / "src" / "prompts" / "asistente_v1.txt"
-MODELO_LLM = os.getenv("LLM_MODEL", "gemini-2.5-flash")
-URL_LLM = os.getenv("LLM_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/")
+MODELO_LLM = os.getenv("LLM_MODEL", "gemini-2.5-flash").removeprefix("models/")
 CLAVE_LLM = os.getenv("LLM_API_KEY", "")
 
 
@@ -47,13 +47,13 @@ def armar_prompt(prediccion, id_equipo, lecturas):
 
 def consultar_asistente(prediccion, id_equipo, lecturas):
     """Llama al LLM y devuelve el JSON como diccionario. Lanza error si la salida no es JSON válido."""
-    cliente = OpenAI(base_url=URL_LLM, api_key=CLAVE_LLM)
-    respuesta = cliente.chat.completions.create(
+    cliente = genai.Client(api_key=CLAVE_LLM)
+    respuesta = cliente.models.generate_content(
         model=MODELO_LLM,
-        max_tokens=800,
-        messages=[{"role": "user", "content": armar_prompt(prediccion, id_equipo, lecturas)}],
+        contents=armar_prompt(prediccion, id_equipo, lecturas),
+        config=types.GenerateContentConfig(max_output_tokens=800),
     )
-    texto = respuesta.choices[0].message.content.strip()
+    texto = respuesta.text.strip()
     if texto.startswith("```"):
         texto = texto.strip("`").removeprefix("json").strip()
     return json.loads(texto)
