@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 
 \setlength{\parskip}{0.5em}
@@ -19,6 +20,7 @@
 \begin{document}
 \maketitle
 
+\needspace{12\baselineskip}
 \section*{Estado al inicio del sprint}
 \begin{table}[h]
 \centering
@@ -38,9 +40,11 @@ Demo en Streamlit & \textbf{Pendiente} & \texttt{src/app.py} aún no existe. \\
 \caption{Estado del proyecto al inicio del Sprint 3.}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Objetivo del sprint}
 Conectar el modelo con el asistente LLM, validar sus respuestas con los casos de prueba y dejar lista una primera versión de la demo en Streamlit. Parte de la demo se hace en este sprint; la versión final va en el Sprint 4.
 
+\needspace{12\baselineskip}
 \section*{Reglas de trabajo}
 \begin{itemize}[noitemsep]
     \item Solo datos reales. No se usan datos sintéticos ni simulados, incluidas las pruebas.
@@ -49,12 +53,13 @@ Conectar el modelo con el asistente LLM, validar sus respuestas con los casos de
     \item Cada persona trabaja en su rama y abre su pull request hacia \texttt{main}.
 \end{itemize}
 
+\needspace{12\baselineskip}
 \section*{Alejandro: modelo y asistente}
 Rama sugerida: \texttt{feature/asistente-alejandro}
 
 \begin{table}[h]
 \centering
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm}Xp{4.2cm}}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
@@ -68,12 +73,13 @@ S3-A5 & Si hay fallas, crear \texttt{asistente\_v2.txt} con la corrección, sin 
 \caption{Tareas de Alejandro.}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Iván Cortés: demo, parte 1}
 Rama sugerida: \texttt{feature/demo-ivan}
 
 \begin{table}[h]
 \centering
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm}Xp{4.2cm}}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
@@ -85,12 +91,13 @@ S3-I3 & Probar la pantalla con al menos tres casos del set 2 y documentar cómo 
 \caption{Tareas de Iván.}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Luis Angel Arteaga Castillo: explicabilidad y evaluación}
 Rama sugerida: \texttt{feature/explicabilidad-luis}
 
 \begin{table}[h]
 \centering
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm}Xp{4.2cm}}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
@@ -103,6 +110,7 @@ S3-L2 & Revisar a mano los casos que no coincidan con la respuesta esperada y an
 \caption{Tareas de Luis Angel.}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Calendario}
 \begin{table}[h]
 \centering
@@ -119,6 +127,7 @@ Viernes 18 dic & Revisión (30 min) con resultados de los casos de prueba y demo
 \end{tabularx}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Criterios de aceptación}
 \begin{itemize}[noitemsep]
     \item \texttt{models/modelo\_final.joblib} carga sin reentrenar.
@@ -128,6 +137,7 @@ Viernes 18 dic & Revisión (30 min) con resultados de los casos de prueba y demo
     \item Los notebooks y las pruebas corren desde un entorno limpio.
 \end{itemize}
 
+\needspace{12\baselineskip}
 \section*{Git: subir el trabajo}
 \begin{enumerate}[noitemsep]
     \item Actualizar \texttt{main}: \texttt{git checkout main} y \texttt{git pull origin main}.

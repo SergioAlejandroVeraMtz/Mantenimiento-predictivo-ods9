@@ -6,6 +6,7 @@
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{enumitem}
+\usepackage{needspace}
 \usepackage[hidelinks]{hyperref}
 
 \setlength{\parskip}{0.5em}
@@ -19,9 +20,11 @@
 \begin{document}
 \maketitle
 
+\needspace{12\baselineskip}
 \section*{Objetivo del sprint}
 Cerrar el proyecto: demo final en Streamlit (con respaldo local), reporte final y presentación. Este sprint no agrega modelos ni funciones nuevas; solo integra, prueba y documenta lo que ya existe.
 
+\needspace{12\baselineskip}
 \section*{Reglas de trabajo}
 \begin{itemize}[noitemsep]
     \item Congelar funciones el lunes 21. Lo que no esté listo ese día se documenta como limitación, no se programa.
@@ -29,12 +32,13 @@ Cerrar el proyecto: demo final en Streamlit (con respaldo local), reporte final 
     \item La demo debe correr en local con las instrucciones del README, sin depender de internet, salvo por la llamada al LLM.
 \end{itemize}
 
+\needspace{12\baselineskip}
 \section*{Alejandro: integración y demo final}
 Rama sugerida: \texttt{feature/entrega-alejandro}
 
 \begin{table}[h]
 \centering
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm}Xp{4.2cm}}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
@@ -47,12 +51,13 @@ S4-A4 & Preparar la presentación con los resultados del sprint y del proyecto. 
 \caption{Tareas de Alejandro.}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Iván Cortés: datos y README}
 Rama sugerida: \texttt{feature/entrega-ivan}
 
 \begin{table}[h]
 \centering
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm}Xp{4.2cm}}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
@@ -64,12 +69,13 @@ S4-I3 & Correr todos los notebooks desde un entorno limpio y documentar cualquie
 \caption{Tareas de Iván.}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Luis Angel Arteaga Castillo: evaluación y uso}
 Rama sugerida: \texttt{feature/entrega-luis}
 
 \begin{table}[h]
 \centering
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.5cm}Xp{4.2cm}}
 \toprule
 \textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
 \midrule
@@ -81,6 +87,7 @@ S4-L3 & Escribir la sección de limitaciones: una sola falla en el set 2, recall
 \caption{Tareas de Luis Angel.}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Calendario}
 \begin{table}[h]
 \centering
@@ -96,6 +103,7 @@ Jueves 24 dic & Alejandro: S4-A4. Todos suben su rama y abren su pull request. R
 \end{tabularx}
 \end{table}
 
+\needspace{12\baselineskip}
 \section*{Criterios de aceptación}
 \begin{itemize}[noitemsep]
     \item La demo corre en local siguiendo solo el README.
@@ -104,6 +112,7 @@ Jueves 24 dic & Alejandro: S4-A4. Todos suben su rama y abren su pull request. R
     \item Todos los notebooks y pruebas corren desde un entorno limpio.
 \end{itemize}
 
+\needspace{12\baselineskip}
 \section*{Git: subir el trabajo}
 \begin{enumerate}[noitemsep]
     \item Actualizar \texttt{main}: \texttt{git checkout main} y \texttt{git pull origin main}.
