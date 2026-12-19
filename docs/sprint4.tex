@@ -1,0 +1,114 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parskip}{0.5em}
+\setlength{\parindent}{0pt}
+\renewcommand{\tablename}{Cuadro}
+
+\title{\textbf{Sprint 4: Integración y entrega}}
+\author{Mantenimiento predictivo inteligente \\ Alejandro, Iván Cortés y Luis Angel Arteaga Castillo}
+\date{21 al 24 de diciembre de 2026}
+
+\begin{document}
+\maketitle
+
+\section*{Objetivo del sprint}
+Cerrar el proyecto: demo final en Streamlit (con respaldo local), reporte final y presentación. Este sprint no agrega modelos ni funciones nuevas; solo integra, prueba y documenta lo que ya existe.
+
+\section*{Reglas de trabajo}
+\begin{itemize}[noitemsep]
+    \item Congelar funciones el lunes 21. Lo que no esté listo ese día se documenta como limitación, no se programa.
+    \item Solo datos reales. No se usan datos sintéticos ni simulados.
+    \item La demo debe correr en local con las instrucciones del README, sin depender de internet, salvo por la llamada al LLM.
+\end{itemize}
+
+\section*{Alejandro: integración y demo final}
+Rama sugerida: \texttt{feature/entrega-alejandro}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
+\midrule
+S4-A1 & Integrar la pantalla de tendencia, la pantalla de diagnóstico y el asistente en \texttt{src/app.py}. & Demo completa en local \\
+S4-A2 & Ensayar la demo de principio a fin con un caso de riesgo alto y uno normal. & Guion de demo de 5 minutos \\
+S4-A3 & Escribir la metodología y los resultados del modelo en el reporte final. & Sección del reporte \\
+S4-A4 & Preparar la presentación con los resultados del sprint y del proyecto. & Presentación \\
+\bottomrule
+\end{tabularx}
+\caption{Tareas de Alejandro.}
+\end{table}
+
+\section*{Iván Cortés: datos y README}
+Rama sugerida: \texttt{feature/entrega-ivan}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
+\midrule
+S4-I1 & Escribir la sección de datos del reporte: origen, licencia de IMS, partición y set 3 excluido. & Sección del reporte \\
+S4-I2 & Actualizar el README con las instrucciones de instalación y ejecución de la demo. & README actualizado \\
+S4-I3 & Correr todos los notebooks desde un entorno limpio y documentar cualquier error. & Lista de verificación \\
+\bottomrule
+\end{tabularx}
+\caption{Tareas de Iván.}
+\end{table}
+
+\section*{Luis Angel Arteaga Castillo: evaluación y uso}
+Rama sugerida: \texttt{feature/entrega-luis}
+
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.6cm}Xp{4.2cm}}
+\toprule
+\textbf{\#} & \textbf{Tarea} & \textbf{Entregable} \\
+\midrule
+S4-L1 & Repetir la evaluación del asistente con la versión final del prompt y registrar el resultado. & Reporte de evaluación \\
+S4-L2 & Escribir la sección de seguridad y ética: validación de entradas, límites del modelo y uso como apoyo a la decisión humana. & Sección del reporte \\
+S4-L3 & Escribir la sección de limitaciones: una sola falla en el set 2, recall bajo y alcance de la demo. & Sección del reporte \\
+\bottomrule
+\end{tabularx}
+\caption{Tareas de Luis Angel.}
+\end{table}
+
+\section*{Calendario}
+\begin{table}[h]
+\centering
+\begin{tabularx}{\textwidth}{lX}
+\toprule
+\textbf{Día} & \textbf{Actividad} \\
+\midrule
+Lunes 21 dic & Congelar funciones (30 min). Cada quien arranca sus tareas de integración y documentación. \\
+Martes 22 dic & Alejandro: S4-A1. Iván: S4-I1, S4-I2. Luis: S4-L1. \\
+Miércoles 23 dic & Alejandro: S4-A2, S4-A3. Iván: S4-I3. Luis: S4-L2, S4-L3. \\
+Jueves 24 dic & Alejandro: S4-A4. Todos suben su rama y abren su pull request. Revisión final (30 min). \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section*{Criterios de aceptación}
+\begin{itemize}[noitemsep]
+    \item La demo corre en local siguiendo solo el README.
+    \item El reporte final incluye metodología, resultados, datos, limitaciones y ética.
+    \item La presentación cubre el problema, el modelo, el asistente, la demo y las limitaciones.
+    \item Todos los notebooks y pruebas corren desde un entorno limpio.
+\end{itemize}
+
+\section*{Git: subir el trabajo}
+\begin{enumerate}[noitemsep]
+    \item Actualizar \texttt{main}: \texttt{git checkout main} y \texttt{git pull origin main}.
+    \item Crear tu rama desde \texttt{main}, según la tabla de arriba.
+    \item Subir solo tus archivos y abrir un pull request hacia \texttt{main} el jueves 24.
+\end{enumerate}
+
+\end{document}
